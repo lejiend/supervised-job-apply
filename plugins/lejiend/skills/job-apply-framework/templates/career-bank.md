@@ -4,6 +4,8 @@ All your experience in one place. Claude draws only from this file. Add everythi
 
 Profile mode: `fresh-grad` or `pro`
 
+Output convention: every generated resume and cover letter is saved as PDF in `generated-resume/`, named `<YYYY-MM-DD> <Company> - <Role> - Resume.pdf` and `<YYYY-MM-DD> <Company> - <Role> - Cover Letter.pdf`. The editable HTML is kept in `applications/<company>-<role>/`.
+
 ## Contact
 
 - Name:
@@ -75,3 +77,121 @@ For each skill, the work experience or project above should show where you used 
 ## Referees
 
 - Name, role, company, how they know you. Add only people who have agreed.
+
+## Standing answers
+
+Asked once, at `start`. Claude reads this section before asking anything, and never asks again for an answer that is saved here. Leave a line blank if you have not answered it yet. Write `declined` if you do not want to share it.
+
+### Documents
+
+- Where the original resumes, payslips and certificates are:
+- Permission to copy them into the project (`resume/`, `payslip/`, `certifications/`, `contracts/`): yes / no
+- Reference resume for the design:
+
+### Target
+
+- Target roles:
+- Preferred locations:
+- Work arrangement: on-site / hybrid / remote
+- Will commute to these cities:
+
+### Salary
+
+- Expected salary floor:
+- Figure to enter when an ad states no salary:
+- When an ad states a range, enter the: bottom / middle / top
+- Current or last drawn salary:
+- May it be entered when a form requires it: yes / no
+
+### Availability
+
+- Notice period:
+- Answer to "can you start immediately?":
+
+### Right to work
+
+- Citizenship:
+- Work authorisation:
+- Visa sponsorship needed: yes / no
+
+### Years of experience
+
+- Total years of work:
+- Years in the target field:
+- Years for each tool on the resume, one line each:
+  - Tool: years
+
+### Skills check
+
+- Skills on the resume with no project behind them, one line each: where it was used, or `studied only`
+- Skills I do not have: say "willing to learn", never list as a skill. Confirmed: yes / no
+
+### Languages
+
+- Language: level
+
+### Flexibility
+
+- Shift work: yes / no
+- Contract roles: yes / no
+- Junior roles below the salary floor: yes / no
+
+### Ways of working
+
+- Agile: used at work / studied only / not used
+- Scrum: used at work / studied only / not used
+- JIRA: used at work / studied only / not used
+
+### Screening answers
+
+- Previously employed by the hiring company: default answer, and the companies it differs for
+- Friends or relatives at the hiring company: default answer, and the companies it differs for
+- How I heard about the job:
+
+### Contact for forms
+
+- Email to use on forms:
+- Phone to use on forms:
+
+### Profile fields
+
+Optional to share. If declined, forms that need them are left for you to fill.
+
+- Full name as on IC:
+- Gender:
+- Date of birth:
+
+Never saved here: IC or passport number, bank details, passwords.
+
+### Notifications and tracker
+
+- Notify channel: email / WhatsApp "Message yourself" / Telegram / Discord
+- Notification email (your own Gmail address):
+- Tracker sheet name: `Job Applications`
+
+### Automation
+
+- Level: (a) prepare only / (b) fill forms and stop before submit / (c) submit after my go-ahead for each job / (d) scheduled run that submits on its own
+- Recorded on:
+
+Claude asks whether to schedule the daily run, for 08:00 every day, once this section is 90% answered, the must-haves are in, and you have applied successfully on each channel. It submits on its own only at level (d).
+
+- First successful application on LinkedIn:
+- First successful application on MauKerja:
+- First successful application on a company site:
+- Daily run: not asked yet / yes / no
+
+Standing approval for a scheduled run. Fill in only for level (d).
+
+- Channels covered:
+- Daily limit: 5
+- Lowest fit score to apply at: 60%
+- Time of day: 08:00
+- Skip conditions read and agreed: yes / no
+- Approved on:
+
+### Assumptions in use
+
+Answers Claude assumed because the line above was still open. Confirm or correct each one, and it moves to its own line.
+
+- Question: answer assumed, date

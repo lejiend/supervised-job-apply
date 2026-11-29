@@ -2,7 +2,13 @@
 
 Used in step 07 Google Sheet. One row per job. The sheet is named `Job Applications` unless the user says otherwise.
 
-Header row, in this order:
+The tracker sheet uses exactly these 13 columns, in this order, as the header row:
+
+```
+Date | Company | Role | Location | Channel | Job link | Fit score | Gaps | Status | Resume file | Cover letter file | Follow-up date | Notes
+```
+
+For a CSV import:
 
 ```
 Date,Company,Role,Location,Channel,Job link,Fit score,Gaps,Status,Resume file,Cover letter file,Follow-up date,Notes
@@ -14,18 +20,22 @@ Date,Company,Role,Location,Channel,Job link,Fit score,Gaps,Status,Resume file,Co
 | Company | Employer name |
 | Role | Job title as written in the ad |
 | Location | City and work arrangement |
-| Channel | `LinkedIn`, `MauKerja` or `Company site` |
+| Channel | `LinkedIn`, `MauKerja`, `Company site` or `Email` |
 | Job link | The link the user gave, or blank if they pasted text |
 | Fit score | Percentage from step 02 |
 | Gaps | Short list from step 02, or `none` |
-| Status | `Submitted`, `Skipped`, `Not submitted`, then later `Interview`, `Offer`, `Rejected` |
+| Status | `Submitted`, `Not submitted` or `Skipped`, then later `Interview`, `Offer`, `Rejected` |
 | Resume file | Path or link to the tailored resume |
 | Cover letter file | Path or link to the cover letter |
-| Follow-up date | One week after submitting, unless the ad gives a date |
-| Notes | Anything the user will need later, such as the salary stated or the contact name |
+| Follow-up date | `YYYY-MM-DD`. One week after submitting, unless the ad gives a date |
+| Notes | The stated salary and the exact answers entered on the form. For `Not submitted` and `Skipped`, the reason |
 
 Rules:
 
-- `Status` is `Submitted` only after the user confirms it in step 06.
-- If the sheet already exists with different columns, follow that sheet as it is. Do not restructure it.
+- When the sheet does not exist, create it with this header row and nothing else.
+- When it exists with this header, append one row per job. Never reorder, rename or add columns.
+- When it exists with a different header, follow that sheet as it is and tell the user it differs from the template.
+- `Date` and `Follow-up date` are `YYYY-MM-DD`. `Fit score` is a percentage. `Channel` is `LinkedIn`, `MauKerja`, `Company site` or `Email`.
+- `Status` is `Submitted` only after the site confirms it. Otherwise it is `Not submitted` or `Skipped`, with the reason in `Notes`.
+- `Notes` holds the stated salary and the exact answers entered on the form.
 - Never overwrite an existing row. Add a new one, or update only the `Status` and `Notes` of the row for the same job.
