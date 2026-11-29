@@ -109,7 +109,7 @@ The namespaced form does the same, and is the one to use if another plugin has a
 
 ## Asked once
 
-At `start`, the skill asks everything a job form is likely to ask, in small groups, and saves the answers in `career-bank.md` under "Standing answers". It does not ask again for anything saved there.
+At `start`, the skill asks everything a job form is likely to ask, in small groups, and saves the answers in `career-info-bank.md` under "Standing answers". It does not ask again for anything saved there.
 
 Once 90% of it is answered, with the must-haves in (experience, target roles, salary range, right to work, notice period, contact), and once you have applied successfully on each channel (LinkedIn, MauKerja and a company site), the skill asks whether to run on its own every day at 08:00. You approve the first few applications yourself. After your yes, the daily run is fully autonomous: it finds, tailors, applies and emails you, inside the skip conditions, and you can switch back at any time. The balance is covered by the nearest assumption, such as entering your salary floor when an ad states no salary. Every assumption is listed in the tracker and in the email, for you to confirm or correct. Facts about you are never assumed.
 
@@ -131,7 +131,7 @@ plugins/lejiend/skills/job-apply-framework/
 │   ├── resume-rules.md           Sections, order, bullets, ATS structure, keywords
 │   └── channels.md               LinkedIn, MauKerja, company sites and email
 └── templates/
-    ├── career-bank.md            Your experience and standing answers
+    ├── career-info-bank.md            Your experience and standing answers
     └── tracker-columns.md        Google Sheet columns
 ```
 
@@ -143,7 +143,7 @@ Run `/job-apply-framework start`. It checks Claude in Chrome, your job site sign
 
 ### 2. Give your career info, once
 
-The skill asks in small groups, one at a time. It creates `career-bank.md` and saves every answer there.
+The skill asks in small groups, one at a time. It creates `career-info-bank.md` and saves every answer there.
 
 1. **Your LinkedIn profile.** Paste the link to your existing profile.
 2. **Your certificates.** Diploma certificate, degree certificate, and any other certificates.
@@ -176,17 +176,17 @@ After the first run, the project folder looks like this:
 
 ```
 your-project/
-├── applications/         One folder per job: job description, editable HTML, review notes
-├── career-bank.md        Your career info and standing answers
-├── certifications/       Your diploma, degree and other certificates
-├── generated-resume/     Every generated resume, CV and cover letter, as PDF
-├── payslip/              Optional. Only if you gave a payslip
-└── resume/               Your existing resume or CV (PDF or Word), if you gave one
+├── career-info-bank.md       Your career info and standing answers
+├── certifications/           Your diploma, degree and other certificates
+├── existing-resume-and-cv/   Your existing resume or CV (PDF or Word), if you gave one
+├── generated-resume/         Every generated resume, CV and cover letter, as PDF
+├── job-applications/         One folder per job: job description, editable HTML, review notes
+└── payslip/                  Optional. Only if you gave a payslip
 ```
 
 - `generated-resume/` holds what the skill makes. Each job gets its own files, named `<YYYY-MM-DD> <Company> - <Role> - Resume.pdf`, `… - CV.pdf` and `… - Cover Letter.pdf`.
-- `resume/` holds what you already had. Nothing generated is written into it.
-- `payslip/` and `resume/` appear only when you provide those files.
+- `existing-resume-and-cv/` holds what you already had. Nothing generated is written into it.
+- `payslip/` and `existing-resume-and-cv/` appear only when you provide those files.
 
 ## Licence
 

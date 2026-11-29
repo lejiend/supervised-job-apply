@@ -6,7 +6,7 @@ You do not have to type it. Give your existing LinkedIn profile link, your diplo
 
 Profile mode: `fresh-grad` or `pro`
 
-Output convention: every generated resume and cover letter is saved as PDF in `generated-resume/`, named `<YYYY-MM-DD> <Company> - <Role> - Resume.pdf`, `<YYYY-MM-DD> <Company> - <Role> - CV.pdf` and `<YYYY-MM-DD> <Company> - <Role> - Cover Letter.pdf`. Each job gets its own set. The editable HTML is kept in `applications/<company>-<role>/`.
+Output convention: every generated resume and cover letter is saved as PDF in `generated-resume/`, named `<YYYY-MM-DD> <Company> - <Role> - Resume.pdf`, `<YYYY-MM-DD> <Company> - <Role> - CV.pdf` and `<YYYY-MM-DD> <Company> - <Role> - Cover Letter.pdf`. Each job gets its own set. The editable HTML is kept in `job-applications/<company>-<role>/`.
 
 ## Contact
 
@@ -89,7 +89,7 @@ Asked once, at `start`. Claude reads this section before asking anything, and ne
 - Sources given for the career bank: LinkedIn profile / diploma or degree certificate / other certificates / PDF profile, resume or CV / images / answers in chat
 - LinkedIn profile link:
 - Where the original resumes, payslips and certificates are:
-- Permission to copy them into the project (`resume/`, `payslip/`, `certifications/`): yes / no
+- Permission to copy them into the project (`existing-resume-and-cv/`, `payslip/`, `certifications/`): yes / no
 - Reference resume for the design:
 
 ### Target
