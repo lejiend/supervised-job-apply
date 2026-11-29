@@ -102,7 +102,7 @@ The namespaced form does the same, and is the one to use if another plugin has a
 
 At `start`, the skill asks everything a job form is likely to ask, in small groups, and saves the answers in `career-bank.md` under "Standing answers". It does not ask again for anything saved there.
 
-Once 90% of it is answered, with the must-haves in (experience, target roles, salary floor, right to work, notice period, contact), and once you have applied successfully on each channel (LinkedIn, MauKerja and a company site), the skill asks whether to run every day at 08:00. It is scheduled only after your yes. The balance is covered by the nearest assumption, such as entering your salary floor when an ad states no salary. Every assumption is listed in the tracker and in the email, for you to confirm or correct. Facts about you are never assumed.
+Once 90% of it is answered, with the must-haves in (experience, target roles, salary range, right to work, notice period, contact), and once you have applied successfully on each channel (LinkedIn, MauKerja and a company site), the skill asks whether to run every day at 08:00. It is scheduled only after your yes. The balance is covered by the nearest assumption, such as entering your salary floor when an ad states no salary. Every assumption is listed in the tracker and in the email, for you to confirm or correct. Facts about you are never assumed.
 
 The last question is how much to automate, which decides what the 08:00 run may do:
 
@@ -129,14 +129,14 @@ plugins/lejiend/skills/job-apply-framework/
 ## First run
 
 1. Run `/job-apply-framework start`. It checks Claude in Chrome, your job site sign-ins, Google Sheets and Gmail.
-2. Answer the one-time intake. It creates `career-bank.md` and copies your documents into the project if you allow it.
+2. Answer the one-time intake. To fill the career bank, attach a resume or CV, a photo or screenshot, certificates, or paste your LinkedIn profile link. No payslip? It just asks for your salary, and for the range you expect. It creates `career-bank.md` and copies your documents into the project if you allow it.
 3. Paste a job link or the job description.
 4. Read the fit score and gaps, then the tailored resume and cover letter, with what changed, the keywords and the experience behind them, the remaining gaps and any assumption.
 5. Approve or edit.
 6. Claude fills the form and lists every field. You press submit, or give the go-ahead, depending on the level you chose.
 7. The job is logged in your Google Sheet and you get one email for the run.
 
-Generated resumes and cover letters are saved as PDF in `generated-resume/`, named `<YYYY-MM-DD> <Company> - <Role> - Resume.pdf`. The editable HTML is in `applications/<company>-<role>/`.
+Every generated resume, CV and cover letter is saved as PDF in `generated-resume/`, named `<YYYY-MM-DD> <Company> - <Role> - Resume.pdf`. The editable HTML is in `applications/<company>-<role>/`.
 
 ## Licence
 

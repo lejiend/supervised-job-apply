@@ -2,6 +2,8 @@
 
 All your experience in one place. Claude draws only from this file. Add everything, even what would not fit on one resume. Use real numbers.
 
+You do not have to type it. Attach a resume or CV (PDF or Word), a photo or screenshot, certificates, or paste your LinkedIn profile link, and Claude fills this file from them and asks about anything missing.
+
 Profile mode: `fresh-grad` or `pro`
 
 Output convention: every generated resume and cover letter is saved as PDF in `generated-resume/`, named `<YYYY-MM-DD> <Company> - <Role> - Resume.pdf` and `<YYYY-MM-DD> <Company> - <Role> - Cover Letter.pdf`. The editable HTML is kept in `applications/<company>-<role>/`.
@@ -84,6 +86,8 @@ Asked once, at `start`. Claude reads this section before asking anything, and ne
 
 ### Documents
 
+- Sources given for the career bank: documents / images / LinkedIn link / answers in chat
+- LinkedIn profile link:
 - Where the original resumes, payslips and certificates are:
 - Permission to copy them into the project (`resume/`, `payslip/`, `certifications/`, `contracts/`): yes / no
 - Reference resume for the design:
@@ -97,10 +101,12 @@ Asked once, at `start`. Claude reads this section before asking anything, and ne
 
 ### Salary
 
-- Expected salary floor:
+- Expected salary range, lowest I will accept (floor):
+- Expected salary range, figure I am aiming for (top):
 - Figure to enter when an ad states no salary:
 - When an ad states a range, enter the: bottom / middle / top
-- Current or last drawn salary:
+- Payslip available: yes / no
+- Current or last drawn salary (from the payslip, or as told when there is none):
 - May it be entered when a form requires it: yes / no
 
 ### Availability

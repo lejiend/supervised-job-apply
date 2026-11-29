@@ -133,10 +133,10 @@ If `career-bank.md` does not exist, create it from [templates/career-bank.md](te
 
 | Group | Ask |
 | --- | --- |
-| 1. Documents | Where the user's resumes, payslips and certificates are. Permission to copy them into the project: `resume/`, `payslip/`, `certifications/`, `contracts/`, with `generated-resume/` for output. Copy only after a yes, and never move or delete the originals. |
-| 2. Experience | Fill the career bank from the copied resumes. Ask for missing facts and for real results with numbers. Ask the profile mode: `fresh-grad` or `pro`. |
+| 1. Documents | Where the user's resumes, payslips and certificates are. Permission to copy them into the project: `resume/`, `payslip/`, `certifications/`, `contracts/`, with `generated-resume/` for output. Copy only after a yes, and never move or delete the originals. **If there is no payslip, that is fine: just ask** for the current or last drawn salary in group 4, and do not ask for the payslip again. |
+| 2. Experience | Fill the career bank from whatever the user gives. See [Filling the career bank](#filling-the-career-bank). Ask for missing facts and for real results with numbers. Ask the profile mode: `fresh-grad` or `pro`. |
 | 3. Target | Target roles. Preferred locations. On-site, hybrid or remote. Whether they will commute to named cities, and which ones. |
-| 4. Salary | Expected salary floor. The figure to enter when an ad states no salary. What to enter when an ad states a range: bottom, middle or top. Current or last drawn salary, and whether it may be entered when a form requires it. |
+| 4. Salary | The expected salary **range**: the lowest the user will accept (the floor) and the figure they are aiming for (the top). The figure to enter when an ad states no salary. What to enter when an ad states a range: bottom, middle or top. Current or last drawn salary: read it from a payslip when there is one, and ask when there is none. Whether it may be entered when a form requires it. |
 | 5. Availability | Notice period. The answer to "can you start immediately?". |
 | 6. Right to work | Citizenship. Work authorisation. Whether visa sponsorship is needed. |
 | 7. Years | Years of experience for each tool on the resume: one number for each skill. Total years of work. Years in the target field. |
@@ -150,6 +150,22 @@ If `career-bank.md` does not exist, create it from [templates/career-bank.md](te
 | 15. Notifications | Notify channel: email (default), WhatsApp "Message yourself", Telegram or Discord. For email, the Gmail address that should receive notifications, saved as `Notification email`. Ask once. Never take it from a resume or a profile. The tracker sheet name. |
 | 16. Resume design | A reference resume whose look is reused for every generated resume and cover letter. If it uses columns, tables or text boxes, keep its fonts, colours and spacing but lay it out in a single column, and say so. |
 | 17. Automation | How much to automate. See the table below. Record the choice. |
+
+### Filling the career bank
+
+The user can give their experience in any of these ways, and can mix them. Ask which they have, and take whatever they attach.
+
+| Source | How to use it |
+| --- | --- |
+| An attached document | A resume or CV as PDF or Word, a certificate, a transcript, an offer letter. Read it and copy the facts into the career bank. |
+| An attached image | A photo or screenshot of a resume, a certificate, a payslip or a LinkedIn profile. Read the text in the image. Show the user what was read from it before saving, because text read from an image can be wrong. |
+| A LinkedIn link | Open the user's own profile link in Chrome, where they are signed in, and read the experience, education, skills and certifications. If the page will not load in full, ask for LinkedIn's "Save to PDF" file or screenshots. |
+| Answers in chat | Ask and write down what the user says. |
+
+- Copy what the source says. Do not fill a hole in one source with a guess: ask.
+- When two sources disagree, such as different dates for the same job, show both and ask which is right.
+- An attached file is copied into the matching project folder only when the user allowed it in group 1.
+- Never save an IC or passport number, a bank account number or a password, even when a document shows one.
 
 ### Automation level
 
@@ -176,7 +192,7 @@ The daily run is offered only when readiness is 90% or more **and** every must-h
 
 - work experience, projects and education filled in the career bank, and the profile mode
 - target roles, preferred locations and work arrangement
-- expected salary floor
+- expected salary range: the floor and the top
 - citizenship, work authorisation and visa sponsorship
 - notice period
 - the email and the phone to use on forms
@@ -192,7 +208,8 @@ For an open line, or a form question nothing saved answers, use the assumption t
 | Open answer | Nearest assumption |
 | --- | --- |
 | Figure to enter when an ad states no salary | The expected salary floor |
-| What to enter when an ad states a range | The floor when it is inside the range, otherwise the bottom of the range |
+| What to enter when an ad states a range | The highest figure that is inside both the ad's range and the user's range. No overlap: the user's floor |
+| Current or last drawn salary, with no payslip | No assumption. Ask once. If the user declines, forms that require it are left for the user |
 | Answer to "can you start immediately?" | Worked out from the notice period: yes only when there is none |
 | Years for a tool | Worked out from the dates of the roles and projects in the career bank that used it. No such role or project: 0 |
 | Total years, years in the target field | Worked out from the dates in the career bank |
@@ -369,12 +386,13 @@ This is separate from an email application to an employer. For those, Claude dra
 
 | File | Where | Name |
 | --- | --- | --- |
-| Resume, PDF | `generated-resume/` | `<YYYY-MM-DD> <Company> - <Role> - Resume.pdf` |
+| Resume or CV, PDF | `generated-resume/` | `<YYYY-MM-DD> <Company> - <Role> - Resume.pdf` |
 | Cover letter, PDF | `generated-resume/` | `<YYYY-MM-DD> <Company> - <Role> - Cover Letter.pdf` |
 | Editable HTML of both | `applications/<company>-<role>/` | `resume.html`, `cover-letter.html` |
 | Captured job description | `applications/<company>-<role>/` | `job-description.md` |
 | Review notes | `applications/<company>-<role>/` | `review.md` |
 
+- Every generated resume, CV and cover letter goes in `generated-resume/`. Nothing generated is written into `resume/`, which holds the user's originals.
 - The date is the day the files were generated, in the user's local time.
 - Build the HTML first, in the look of the reference resume, then print it to a text-based PDF. Run the paste test on the PDF.
 - When a site rejects the file name, upload a copy with a short name and keep the original. See [references/channels.md](references/channels.md).
