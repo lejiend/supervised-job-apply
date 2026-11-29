@@ -77,7 +77,7 @@ Use these unless the standing answers say otherwise.
 | --- | --- |
 | Career bank | `career-bank.md` in the current project folder |
 | Profile mode | Recorded at the top of the career bank: `fresh-grad` or `pro` |
-| Source documents | `resume/`, `payslip/`, `certifications/`, `contracts/` in the project folder |
+| Source documents | `resume/`, `payslip/`, `certifications/` in the project folder |
 | Working folder for one job | `applications/<company>-<role>/` holding the editable HTML resume and cover letter and the captured job description |
 | Finished files | `generated-resume/`, as PDF. See [Outputs](#outputs) |
 | Tracker | A Google Sheet named `Job Applications`, columns in [templates/tracker-columns.md](templates/tracker-columns.md), through the Google Sheets connector |
@@ -85,6 +85,26 @@ Use these unless the standing answers say otherwise.
 | Automation level | (b) fill forms and stop before submit, until the user picks another |
 | Daily run | Every day at 08:00, user's local time. Offered once the intake is 90% complete and one application has been submitted successfully on each of LinkedIn, MauKerja and a company site |
 | Language | The language of the job ad |
+
+## Project folder
+
+Everything lives in the user's project folder, in this layout. Do not invent other folder names.
+
+```
+<project>/
+├── applications/         One folder per job: job-description.md, resume.html, cv.html, cover-letter.html, review.md
+├── career-bank.md        Career info and standing answers
+├── certifications/       Diploma, degree and other certificates
+├── generated-resume/     Every generated resume, CV and cover letter, as PDF
+├── payslip/              Optional. Only if the user gave a payslip
+└── resume/               The user's existing resume or CV (PDF or Word), if they gave one
+```
+
+- `applications/`, `career-bank.md`, `certifications/` and `generated-resume/` are always created.
+- `resume/` holds only what the user already had. Create it when an existing resume or CV is provided. Nothing generated is ever written into it.
+- `payslip/` is created only when the user provides a payslip. A payslip is optional: the user can just say their current salary.
+
+**The plugin only processes, it does not store.** This skill has no server, no account and no tracking. It processes the user's information to do the work and keeps no copy of its own. The career bank and the documents stay in the project folder on the user's computer. Say this once during the intake, in plain words, and say what does leave the computer as part of the work: the application goes to the job site, the log to the user's own Google Sheet, and the notification to the user's own channel. Never upload the user's documents anywhere else, and never send their details to any service the user did not ask for.
 
 ## Pre-flight check
 
@@ -127,13 +147,13 @@ Confirm a Gmail connector is connected and has a send tool. If it is not:
 
 ## One-time intake
 
-Asked once, at `start`. Read `career-bank.md` first and **never ask again for anything already saved**. Ask only what is missing, in the small groups below, one group at a time. Save each group to the career bank as soon as it is answered: experience in the main sections, everything else under `Standing answers`.
+Asked once, at `start`, step by step: one group at a time, in the order below, waiting for the answer before the next group. Read `career-bank.md` first and **never ask again for anything already saved**. Ask only what is missing, in the small groups below, one group at a time. Save each group to the career bank as soon as it is answered: experience in the main sections, everything else under `Standing answers`.
 
 If `career-bank.md` does not exist, create it from [templates/career-bank.md](templates/career-bank.md).
 
 | Group | Ask |
 | --- | --- |
-| 1. Documents | Where the user's resumes, payslips and certificates are. Permission to copy them into the project: `resume/`, `payslip/`, `certifications/`, `contracts/`, with `generated-resume/` for output. Copy only after a yes, and never move or delete the originals. **If there is no payslip, that is fine: just ask** for the current or last drawn salary in group 4, and do not ask for the payslip again. |
+| 1. Documents | Where the user's resumes, payslips and certificates are. Permission to copy them into the project: `resume/`, `payslip/`, `certifications/`, with `generated-resume/` for output. Copy only after a yes, and never move or delete the originals. **A payslip is optional.** Do not require one. The user can just say their current or last drawn salary in group 4. If they have no payslip or do not want to share it, do not ask for it again, and do not create `payslip/`. The same goes for an existing resume: if there is none, do not create `resume/`. |
 | 2. Experience | Fill the career bank from whatever the user gives. See [Filling the career bank](#filling-the-career-bank). Ask for missing facts and for real results with numbers. Ask the profile mode: `fresh-grad` or `pro`. |
 | 3. Target | Target roles. Preferred locations. On-site, hybrid or remote. Whether they will commute to named cities, and which ones. |
 | 4. Salary | The expected salary **range**: the lowest the user will accept (the floor) and the figure they are aiming for (the top). The figure to enter when an ad states no salary. What to enter when an ad states a range: bottom, middle or top. Current or last drawn salary: read it from a payslip when there is one, and ask when there is none. Whether it may be entered when a form requires it. |

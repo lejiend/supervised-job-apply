@@ -89,7 +89,7 @@ Asked once, at `start`. Claude reads this section before asking anything, and ne
 - Sources given for the career bank: LinkedIn profile / diploma or degree certificate / other certificates / PDF profile, resume or CV / images / answers in chat
 - LinkedIn profile link:
 - Where the original resumes, payslips and certificates are:
-- Permission to copy them into the project (`resume/`, `payslip/`, `certifications/`, `contracts/`): yes / no
+- Permission to copy them into the project (`resume/`, `payslip/`, `certifications/`): yes / no
 - Reference resume for the design:
 
 ### Target

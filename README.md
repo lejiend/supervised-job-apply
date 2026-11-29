@@ -137,15 +137,56 @@ plugins/lejiend/skills/job-apply-framework/
 
 ## First run
 
-1. Run `/job-apply-framework start`. It checks Claude in Chrome, your job site sign-ins, Google Sheets and Gmail.
-2. Answer the one-time intake. To fill the career bank (your career info), give your existing LinkedIn profile, your diploma and degree certificates, any other certificates, and any PDF profile, resume or CV. No payslip? It just asks for your salary, and for the range you expect. It creates `career-bank.md` and copies your documents into the project if you allow it.
-3. Paste a job link or the job description. Or run `/job-apply-framework autosearch-and-apply <role>`: type the role you are interested in and how many jobs to apply to.
-4. Read the fit score and gaps, then the tailored resume and cover letter, with what changed, the keywords and the experience behind them, the remaining gaps and any assumption.
-5. Approve or edit.
-6. Claude fills the form and lists every field. You press submit, or give the go-ahead, depending on the level you chose.
-7. The job is logged in your Google Sheet, with its gaps, so you can see what knowledge to prepare. You get one email for the run.
+### 1. Start
 
-Each job gets its own resume, CV and cover letter, saved as PDF in `generated-resume/` and named `<YYYY-MM-DD> <Company> - <Role> - Resume.pdf`, `… - CV.pdf` and `… - Cover Letter.pdf`. The editable HTML is in `applications/<company>-<role>/`.
+Run `/job-apply-framework start`. It checks Claude in Chrome, your job site sign-ins, Google Sheets and Gmail.
+
+### 2. Give your career info, once
+
+The skill asks in small groups, one at a time. It creates `career-bank.md` and saves every answer there.
+
+1. **Your LinkedIn profile.** Paste the link to your existing profile.
+2. **Your certificates.** Diploma certificate, degree certificate, and any other certificates.
+3. **Your resume or CV, if you have one.** Any existing PDF or Word file, or a profile saved as PDF. If you have none, skip this: the skill builds from your LinkedIn profile and your answers.
+4. **Your salary.** Just say your current or last drawn salary, and the range you expect. A payslip is optional: you do not have to provide one.
+5. **The rest of the standing answers.** Target role, location, notice period, right to work, years with each tool, contact details and how you want to be notified.
+6. **Copying your files.** If you allow it, the skill copies your documents into the project folder. Your originals are not moved or deleted.
+
+> **Side note: our plugin only processes your info. It does not store it.** The plugin has no server, no account and no tracking, so there is nowhere for it to keep your information. It is a set of instructions that runs inside your own Claude. Your career bank and documents stay in the project folder on your own computer. Your details leave your computer only as part of the work you ask for: Claude reads your files to tailor the documents, your application goes to the job site you apply on, the log goes to your own Google Sheet, and the notification goes to your own channel.
+
+### 3. Pick a job
+
+Paste a job link or the job description. Or run `/job-apply-framework autosearch-and-apply <role>`: type the role you are interested in and how many jobs to apply to.
+
+### 4. Review
+
+Read the fit score and gaps, then the tailored resume, CV and cover letter, with what changed, the keywords and the experience behind them, the remaining gaps and any assumption. Approve or edit.
+
+### 5. Apply and submit
+
+Claude fills the form and lists every field. You press submit, or give the go-ahead, depending on the level you chose.
+
+### 6. Log and notify
+
+The job is logged in your Google Sheet, with its gaps, so you can see what knowledge to prepare. You get one email for the run.
+
+## Project folder
+
+After the first run, the project folder looks like this:
+
+```
+your-project/
+├── applications/         One folder per job: job description, editable HTML, review notes
+├── career-bank.md        Your career info and standing answers
+├── certifications/       Your diploma, degree and other certificates
+├── generated-resume/     Every generated resume, CV and cover letter, as PDF
+├── payslip/              Optional. Only if you gave a payslip
+└── resume/               Your existing resume or CV (PDF or Word), if you gave one
+```
+
+- `generated-resume/` holds what the skill makes. Each job gets its own files, named `<YYYY-MM-DD> <Company> - <Role> - Resume.pdf`, `… - CV.pdf` and `… - Cover Letter.pdf`.
+- `resume/` holds what you already had. Nothing generated is written into it.
+- `payslip/` and `resume/` appear only when you provide those files.
 
 ## Licence
 
