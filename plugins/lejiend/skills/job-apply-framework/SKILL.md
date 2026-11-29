@@ -81,7 +81,7 @@ Use these unless the standing answers say otherwise.
 | Folder for one job | `job-applications/<company>-<role>/`, for example `job-applications/sample-company-data-analyst/`. It holds the captured job description and the editable HTML resume, CV and cover letter |
 | Finished files | `generated-resume/`, as PDF. See [Outputs](#outputs) |
 | Tracker | A Google Sheet named `Job Applications`, columns in [templates/tracker-columns.md](templates/tracker-columns.md), through the Google Sheets connector |
-| Notify channel | Email, through the Gmail connector, to the saved `Notification email`. WhatsApp, Telegram and Slack are optional alternatives picked during intake. See [Notify channels](#notify-channels) |
+| Notify channel | Email, through the Gmail connector, to the saved `Notification email`. WhatsApp, Telegram and Discord are optional alternatives picked during intake. See [Notify channels](#notify-channels) |
 | Automation level | (b) fill forms and stop before submit, until the user picks another |
 | Daily run | Every day at 08:00, user's local time. Offered once the intake is 90% complete and one application has been submitted successfully on each of LinkedIn, MauKerja and a company site |
 | Language | The language of the job ad |
@@ -188,7 +188,7 @@ If `career-info-bank.md` does not exist, create it from [templates/career-info-b
 | 12. Screening answers | Previously employed by the hiring company? Friends or relatives working there? How they heard about the job. For the first two, save the default answer and the companies it differs for. |
 | 13. Contact | Which email and which phone number to use on forms. |
 | 14. Profile fields | Full name as on IC, gender, date of birth. Explain first: **these are optional to share.** Some sites require them. If the user declines, forms that need them are left for the user to fill. |
-| 15. Notifications | Notify channel: email through Gmail (default), WhatsApp "Message yourself", Telegram or Slack. More than one can be picked. For email, the Gmail address that should receive notifications, saved as `Notification email`. Ask once. Never take it from a resume or a profile. The tracker sheet name. |
+| 15. Notifications | Notify channel: email through Gmail (default), WhatsApp "Message yourself", Telegram or Discord. More than one can be picked. For email, the Gmail address that should receive notifications, saved as `Notification email`. Ask once. Never take it from a resume or a profile. The tracker sheet name. |
 | 16. Resume design | A reference resume whose look is reused for every generated resume and cover letter. If it uses columns, tables or text boxes, keep its fonts, colours and spacing but lay it out in a single column, and say so. |
 | 17. Automation | How much to automate. See the table below. Record the choice. |
 
@@ -449,7 +449,7 @@ Assumed: <question>: <answer entered>. Reply to confirm or correct.
 ```
 
 - If the send fails, or Gmail is not connected, show the same text in chat and say the email was not sent.
-- If the user picked WhatsApp, Telegram or Slack during intake, send the same text there as well, or instead. The message still goes to the user only.
+- If the user picked WhatsApp, Telegram or Discord during intake, send the same text there as well, or instead. The message still goes to the user only.
 
 #### Notify channels
 
@@ -460,7 +460,7 @@ Each channel is used in one way only. Do not swap the method.
 | Gmail (default) | The Gmail connector (MCP) | The user connects Gmail in their Claude connectors |
 | WhatsApp | **WhatsApp Web** in Chrome, as a message to the user's own "Message yourself" chat | The user signs in to WhatsApp Web by scanning the QR code |
 | Telegram | The **official Telegram Bot API**: a bot the user created with BotFather, sending to the user's own chat | The user creates the bot and connects it through a Telegram connector or plugin |
-| Slack | The **official Slack API**: a Slack connector, or a Slack app the user installed, posting to the user's own DM or a channel they chose | The user connects Slack or installs the app |
+| Discord | The **official Discord API**: a webhook or a bot the user set up, posting to a channel in the user's own server | The user creates the webhook or bot in Discord and connects it |
 
 - **Never use an unofficial WhatsApp API** or a third-party WhatsApp gateway on a personal account. Meta can ban the account. On WhatsApp, only WhatsApp Web, and only "Message yourself".
 - Bot tokens, webhook URLs and API keys are set up by the user and kept in the connector or plugin. Never ask the user to paste one into the chat, and never write one into `career-info-bank.md`.

@@ -48,7 +48,7 @@ flowchart TD
 | 05 | Apply | Claude and you | LinkedIn, MauKerja, company site or email |
 | 06 | You submit | **Your approval** | Nothing sent without your approval |
 | 07 | Google Sheet | Claude | Every job logged |
-| 08 | Notify | Claude | One email to you through Gmail. WhatsApp Web, Telegram or Slack if you prefer |
+| 08 | Notify | Claude | One email to you through Gmail. WhatsApp Web, Telegram or Discord if you prefer |
 
 ## Ground rules
 
@@ -71,7 +71,7 @@ Connect these three before the first run. The skill checks them every time it st
 | Gmail (default) | The Gmail connector (MCP) |
 | WhatsApp | WhatsApp Web in Chrome, as a message to yourself. Never an unofficial WhatsApp API |
 | Telegram | The official Telegram Bot API, with your own bot |
-| Slack | The official Slack API |
+| Discord | The official Discord API, with your own webhook or bot |
 
 ## Install in Claude
 

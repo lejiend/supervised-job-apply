@@ -171,7 +171,7 @@ Never saved here: IC or passport number, bank details, passwords.
 
 ### Notifications and tracker
 
-- Notify channel: email through Gmail / WhatsApp Web "Message yourself" / Telegram (official Bot API) / Slack (official API)
+- Notify channel: email through Gmail / WhatsApp Web "Message yourself" / Telegram (official Bot API) / Discord (official API)
 - Notification email (your own Gmail address):
 - Tracker sheet name: `Job Applications`
 
