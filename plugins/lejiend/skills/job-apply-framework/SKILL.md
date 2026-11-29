@@ -1,6 +1,6 @@
 ---
 name: job-apply-framework
-description: Supervised Job Apply Framework. Run it with `start`, or with no argument at all, to check the setup (Claude in Chrome, Gmail, Google Sheets), answer a one-time intake and choose what to do next. Give it a job link or pasted job text to take that job from capture to a logged application - fit score and gaps against the career bank, a tailored ATS-safe resume and cover letter, the user's review, assisted applying on LinkedIn, MauKerja, a company site or by email, a Google Sheet log and an email notification. `autosearch-and-apply <role>` searches for jobs in that role and applies to them, and `status` summarises the tracker. Use when the user types /job-apply-framework or /lejiend:job-apply-framework with or without an argument, says start, pastes a job link or job description, asks to apply for a job, auto search and apply for a role, find jobs, tailor a resume or cover letter, check their fit for a role, set up a career bank, set up a daily job run, or check their applications.
+description: Supervised Job Apply Framework. Run it with `start`, or with no argument at all, to check the setup (Claude in Chrome, Gmail, Google Sheets), answer a one-time intake and choose what to do next. Give it a job link or pasted job text to take that job from capture to a logged application - fit score and gaps against the career bank, a tailored ATS-safe resume, CV and cover letter for each job, the user's review, assisted applying on LinkedIn, MauKerja, a company site or by email, a Google Sheet log and an email notification. `autosearch-and-apply <role>` searches for jobs in that role and applies to them, and `status` summarises the tracker. Use when the user types /job-apply-framework or /lejiend:job-apply-framework with or without an argument, says start, pastes a job link or job description, asks to apply for a job, auto search and apply for a role, find jobs, tailor a resume or cover letter, check their fit for a role, set up a career bank, set up a daily job run, or check their applications.
 ---
 
 # Supervised Job Apply Framework
@@ -16,7 +16,7 @@ Claude prepares, the user reviews, and nothing is sent without the user's approv
 | `start`, or no argument | Run the [pre-flight check](#pre-flight-check), then the [one-time intake](#one-time-intake) for anything not yet saved. Then ask what to do next: **apply to a job link I paste**, or **auto search and apply**: the user types the role they are interested in, and how many jobs to apply to. The [daily run](#daily-run) at 08:00 is offered later, once the user has applied successfully on each channel. |
 | A URL or pasted job text | Run the pre-flight check, then go straight to step 01 for that job. If the intake has never been done, do it first. |
 | `autosearch-and-apply <role>`, with an optional number after the role | Auto search and apply. Run the pre-flight check, then [search and apply](#find-jobs) in Chrome. The user only has to give the role they are interested in, for example `autosearch-and-apply data analyst` or `autosearch-and-apply data analyst 10`. If the user forgot the role, ask for it before doing anything else. With a number, apply to up to that many jobs. `find` is a short alias. |
-| `status` | Read the tracker sheet and summarise: totals for each status, applications from the last seven days, and every follow-up that is due or overdue. Needs only the Google Sheets check. |
+| `status` | Read the tracker sheet and summarise: totals for each status, applications from the last seven days, every follow-up that is due or overdue, and **what to prepare next**: the gaps from the `Gaps` column, ranked by how many jobs asked for them. Needs only the Google Sheets check. |
 
 The shortest prompt that works is `/job-apply-framework start`.
 
@@ -41,7 +41,7 @@ Set up once:   Career bank ──┐        Profile mode ──┐
 | Setup | Profile mode | User, once | Fresh grad or pro |
 | 01 | Capture JD | Claude | The job description, from a pasted link or text |
 | 02 | Match | Claude | Fit score and gaps |
-| 03 | Tailor | Claude | Resume and cover letter for this job |
+| 03 | Tailor | Claude | Resume, CV and cover letter for this job |
 | 04 | You review | **User** | Approve or edit |
 | 05 | Apply | Claude and user | LinkedIn, MauKerja, company site or email |
 | 06 | You submit | **User's approval** | Nothing is sent without the user's approval |
@@ -58,7 +58,7 @@ These hold for every job, every channel and every tool. They override any other 
 2. **Human pace on job sites.** One job at a time, at the speed a person would work. No bulk applying, no scraping lists of jobs, no rapid repeated submissions, no working around a site's limits, logins, CAPTCHAs or bot checks. If a site blocks or challenges the session, stop and hand over to the user.
 3. **Nothing is sent without the user's approval.** Approval is one of two things, and no other:
    - **A go-ahead in chat for that specific application**, given after Claude has listed every field and the value in it. A go-ahead for one application does not carry over to the next.
-   - **The standing approval the user recorded for a scheduled run**, in `Standing answers` in the career bank. It covers only the channels, limits and skip conditions written there.
+   - **The standing approval the user recorded for a scheduled run**, in `Standing answers` in the career bank. It covers only the channels and skip conditions written there, and a number of jobs per run if the user set one.
 
    Before the final submit control is pressed, state which of the two applies. If neither applies, Claude stops before the submit control and the user presses it.
 
@@ -81,7 +81,7 @@ Use these unless the standing answers say otherwise.
 | Working folder for one job | `applications/<company>-<role>/` holding the editable HTML resume and cover letter and the captured job description |
 | Finished files | `generated-resume/`, as PDF. See [Outputs](#outputs) |
 | Tracker | A Google Sheet named `Job Applications`, columns in [templates/tracker-columns.md](templates/tracker-columns.md), through the Google Sheets connector |
-| Notify channel | Email, through the Gmail connector, to the saved `Notification email`. WhatsApp "Message yourself", Telegram and Discord are optional alternatives picked during intake |
+| Notify channel | Email, through the Gmail connector, to the saved `Notification email`. WhatsApp, Telegram and Slack are optional alternatives picked during intake. See [Notify channels](#notify-channels) |
 | Automation level | (b) fill forms and stop before submit, until the user picks another |
 | Daily run | Every day at 08:00, user's local time. Offered once the intake is 90% complete and one application has been submitted successfully on each of LinkedIn, MauKerja and a company site |
 | Language | The language of the job ad |
@@ -140,26 +140,29 @@ If `career-bank.md` does not exist, create it from [templates/career-bank.md](te
 | 5. Availability | Notice period. The answer to "can you start immediately?". |
 | 6. Right to work | Citizenship. Work authorisation. Whether visa sponsorship is needed. |
 | 7. Years | Years of experience for each tool on the resume: one number for each skill. Total years of work. Years in the target field. |
-| 8. Skills check | For each skill listed on the resume with no project or role behind it: where it was used, or "studied only". Then confirm the rule for skills the user does not have: **say "willing to learn", never list it as a skill.** |
+| 8. Skills check | For each skill listed on the resume with no project or role behind it: where it was used, or "studied only". For skills the user does not have, the default is fixed and is not asked: **say "not yet, but willing to learn", never list it as a skill.** A gap always exists, so this answer is always ready. |
 | 9. Languages | Each language and its level. |
 | 10. Flexibility | Willing to do shift work? Contract roles? Junior roles below the salary floor? |
 | 11. Ways of working | Agile, Scrum and JIRA: used at work, studied only, or not used. |
 | 12. Screening answers | Previously employed by the hiring company? Friends or relatives working there? How they heard about the job. For the first two, save the default answer and the companies it differs for. |
 | 13. Contact | Which email and which phone number to use on forms. |
 | 14. Profile fields | Full name as on IC, gender, date of birth. Explain first: **these are optional to share.** Some sites require them. If the user declines, forms that need them are left for the user to fill. |
-| 15. Notifications | Notify channel: email (default), WhatsApp "Message yourself", Telegram or Discord. For email, the Gmail address that should receive notifications, saved as `Notification email`. Ask once. Never take it from a resume or a profile. The tracker sheet name. |
+| 15. Notifications | Notify channel: email through Gmail (default), WhatsApp "Message yourself", Telegram or Slack. More than one can be picked. For email, the Gmail address that should receive notifications, saved as `Notification email`. Ask once. Never take it from a resume or a profile. The tracker sheet name. |
 | 16. Resume design | A reference resume whose look is reused for every generated resume and cover letter. If it uses columns, tables or text boxes, keep its fonts, colours and spacing but lay it out in a single column, and say so. |
 | 17. Automation | How much to automate. See the table below. Record the choice. |
 
 ### Filling the career bank
 
-The user can give their experience in any of these ways, and can mix them. Ask which they have, and take whatever they attach.
+The career bank is the user's career info. They can give it in any of these ways, and can mix them. Ask which they have, and take whatever they attach.
 
 | Source | How to use it |
 | --- | --- |
-| An attached document | A resume or CV as PDF or Word, a certificate, a transcript, an offer letter. Read it and copy the facts into the career bank. |
+| A PDF profile, resume or CV | Any existing resume or CV, or a profile saved as PDF, in PDF or Word. Read it and copy the facts into the career bank. |
+| Certificates | A diploma certificate, a degree certificate, a transcript, and any other certificate: professional, training, course or award. Read each one and record its name, issuer and date. |
 | An attached image | A photo or screenshot of a resume, a certificate, a payslip or a LinkedIn profile. Read the text in the image. Show the user what was read from it before saving, because text read from an image can be wrong. |
-| A LinkedIn link | Open the user's own profile link in Chrome, where they are signed in, and read the experience, education, skills and certifications. If the page will not load in full, ask for LinkedIn's "Save to PDF" file or screenshots. |
+| The existing LinkedIn profile | Open the user's own profile link in Chrome, where they are signed in, and read the experience, education, skills and certifications. If the page will not load in full, ask for LinkedIn's "Save to PDF" file or screenshots. |
+| LinkedIn certificates | From the user's own profile, open Featured and Licenses & certifications in Chrome, and record each certificate. Save the files into `certifications/` when the user allowed copying. |
+| Lost files | When the user does not remember where their resume, certificates or payslips are, offer to look for them from the home folder, and show what was found before copying anything. |
 | Answers in chat | Ask and write down what the user says. |
 
 - Copy what the source says. Do not fill a hole in one source with a guess: ask.
@@ -174,9 +177,9 @@ The user can give their experience in any of these ways, and can mix them. Ask w
 | (a) Prepare only | Prepares the documents and every answer, ready to copy | The user |
 | (b) Fill and stop | Fills the forms in Chrome and stops before submit | The user |
 | (c) Submit after go-ahead | Fills the forms, lists every field, then submits after the user's go-ahead in chat for that job | Claude, with a go-ahead for each job |
-| (d) Scheduled run | Runs on a schedule and submits on its own, inside the recorded limits | Claude, under the standing approval |
+| (d) Scheduled run | Runs on a schedule and submits on its own, inside the recorded skip conditions | Claude, under the standing approval |
 
-For (d), also ask and record: the channels it covers, the daily limit and the lowest fit score to apply at. The time of day is 08:00 unless the user gives another. Read the skip conditions in [Daily run](#daily-run) to the user and record that they agreed. That record, with its date, is the standing approval. The user can change or withdraw it at any time by saying so.
+For (d), also ask and record: the channels it covers and the lowest fit score to apply at. There is no daily limit: ask how many jobs a run should apply to only if the user wants to set a number. The time of day is 08:00 unless the user gives another. Read the skip conditions in [Daily run](#daily-run) to the user and record that they agreed. That record, with its date, is the standing approval. The user can change or withdraw it at any time by saying so.
 
 After the intake, confirm what was saved in one short list and report the readiness figure. Then ask what to do next: apply to a job link, or auto search and apply for a role. Do not offer the daily run yet: see [When to ask](#when-to-ask).
 
@@ -214,14 +217,15 @@ For an open line, or a form question nothing saved answers, use the assumption t
 | Years for a tool | Worked out from the dates of the roles and projects in the career bank that used it. No such role or project: 0 |
 | Total years, years in the target field | Worked out from the dates in the career bank |
 | A skill on the resume with no project behind it | `studied only` |
-| Skills the user does not have | "Willing to learn", never listed as a skill |
+| Skills the user does not have | "Not yet, but willing to learn", never listed as a skill. This is the default: a gap always exists |
 | Agile, Scrum, JIRA | What the career bank shows. Nothing shown: not used |
 | Previously employed by the hiring company | No, unless the company is in the career bank |
 | How they heard about the job | The channel the job was found on |
 | Commute to a city not named | No |
 | Shift work, contract roles, junior roles below the floor | No |
 | Friends or relatives at the hiring company | No assumption: skip the job or ask |
-| Tracker sheet name, daily limit, lowest fit score, time of day | The defaults: `Job Applications`, 5, 60%, 08:00 |
+| Tracker sheet name, lowest fit score, time of day | The defaults: `Job Applications`, 60%, 08:00 |
+| Number of jobs for a run | No limit, unless the user set a number |
 
 Never assumed, on any form: experience, qualifications, certificates, language levels, current or last drawn salary, citizenship, work authorisation, full name as on IC, gender, date of birth, and every field that is always left for the user. A knockout question is answered only from a saved fact.
 
@@ -241,11 +245,13 @@ The user only has to give the role they are interested in. Everything else comes
 
 1. Take the role from the user's words. If there is none, ask for it. Take the locations and work arrangement from the career bank. Save a new role under target roles.
 2. Search LinkedIn Jobs and MauKerja in Chrome, one search at a time, reading the results page the way a person would. Read the first page of results for each search. Search patterns are in [references/channels.md](references/channels.md).
-3. Drop jobs already in the tracker, jobs outside the saved locations, and jobs whose stated salary is below the floor (unless the user accepted lower pay for junior roles).
-4. Show a short list: role, company, location, stated salary, channel, link, and one line on why it matches.
+3. Search order is the user's preference, and it is optional. If the user gave one, such as "stated salary first" or "posted in the last seven days", follow it and save it. If they gave none, do not ask: use the site's own relevance order. Drop jobs already in the tracker, jobs outside the saved locations, and jobs whose stated salary is below the floor (unless the user accepted lower pay for junior roles).
+4. Show the list as a table: role, company, location, stated salary, channel, how to apply (Easy Apply or company site), fit score, gaps and link.
 5. **No number given:** the user picks which to take forward.
 6. **A number given** (`autosearch-and-apply data analyst 10`, or "apply to 10"): Claude takes the best matches itself, in order of fit score, up to that number, without waiting for the user to pick. The number is the user's to set, and the skill sets no upper cap. If the first page has too few matches, read the next page, and try the next saved role or location.
 7. Each job runs the eight steps on its own, one after another.
+
+**Named companies.** When the user has specific companies in mind, they name them in the same command or in chat. This is handled by this skill and the same eight steps. Do not create or call a separate skill for it. Open each company's careers page, look for an opening that matches the role, and treat it as a company-site job. When a company has no matching opening, say so and skip it. Never apply to an unrelated role to fill the list. When a company has no application form, draft an email application: the user approves the recipient and the text before it is sent.
 
 A number does not change the ground rules:
 
@@ -284,7 +290,18 @@ Never close a gap by inventing experience. A gap is information: apply anyway, l
 
 ### 03 Tailor
 
-Write a resume and a cover letter for this one job. Follow [references/resume-rules.md](references/resume-rules.md) in full. It holds the section order for each profile mode, the bullet formula, the ATS structure rules and the keyword rules.
+Write a resume, a CV and a cover letter for this one job. Every job gets its own set of all three. Follow [references/resume-rules.md](references/resume-rules.md) in full. It holds the section order for each profile mode, the bullet formula, the ATS structure rules and the keyword rules.
+
+The resume and the CV are two documents from the same facts:
+
+| | Resume | CV |
+| --- | --- | --- |
+| Purpose | The short, targeted document. Shows the fit fast | The full record, ordered for this job |
+| Length | One page for `fresh-grad`, two at most for `pro` | As long as the facts need, usually two to four pages |
+| Content | Only what is most relevant to this job | Every role, project, qualification, certification, training, award and publication in the career bank |
+| Upload it when | The form asks for a resume, or does not say | The ad or the form asks for a CV, or allows a second document |
+
+Both follow the same rules: nothing that is not in the career bank, the same ATS structure, the same keywords where they are true. The CV must not contradict the resume: same dates, same titles, same numbers.
 
 In short:
 
@@ -295,13 +312,13 @@ In short:
 - Reuse the look of the reference resume from the intake. Single column, standard headings, no tables, text boxes, icons, skill bars or images. Contact details in the body, not in the document header or footer.
 - Cover letter: under one page, addressed to the company and role, three or four short paragraphs. Why this role, the two or three strongest matching results, and a clear close. No claims that are not in the resume.
 
-Save both as described in [Outputs](#outputs).
+Save all three as described in [Outputs](#outputs).
 
 ### 04 You review
 
 **Stop here. This step is the user's.**
 
-Show the resume and cover letter. Always show these four things with them:
+Show the resume, the CV and the cover letter. Always show these four things with them:
 
 1. **What changed from the career bank:** each line that was reworded, reordered or left out, and why.
 2. **Each keyword and the experience behind it:** the keyword, where it appears, and the role or project that backs it.
@@ -367,6 +384,8 @@ Date | Company | Role | Location | Channel | Job link | Fit score | Gaps | Statu
 - `Date` and `Follow-up date` are `YYYY-MM-DD`. `Fit score` is a percentage. `Channel` is `LinkedIn`, `MauKerja`, `Company site` or `Email`.
 - `Status` is `Submitted` only after the site confirms it. Otherwise it is `Not submitted` or `Skipped`, with the reason in `Notes`.
 - `Notes` holds the stated salary and the exact answers entered on the form.
+- `Gaps` is filled in for every job, so the user can see what knowledge to prepare. Name each gap in the job ad's own words, one skill or requirement each, separated by commas: `Power BI, dbt`. Put a knockout gap first. Write a partial as `Python (partial)`. Write `none` when there is no gap. Use the same name for the same skill in every row, so the gaps can be counted across jobs.
+- The tracker has no CV column, and none is added. Put the resume in `Resume file` and the CV's path in `Notes`.
 
 If the connector cannot reach the sheet, show the row in chat for the user to paste, and say it was not logged.
 
@@ -389,7 +408,22 @@ Assumed: <question>: <answer entered>. Reply to confirm or correct.
 ```
 
 - If the send fails, or Gmail is not connected, show the same text in chat and say the email was not sent.
-- If the user picked WhatsApp "Message yourself", Telegram or Discord during intake, send the same text there instead. The message still goes to the user only.
+- If the user picked WhatsApp, Telegram or Slack during intake, send the same text there as well, or instead. The message still goes to the user only.
+
+#### Notify channels
+
+Each channel is used in one way only. Do not swap the method.
+
+| Channel | How it is sent | Set up |
+| --- | --- | --- |
+| Gmail (default) | The Gmail connector (MCP) | The user connects Gmail in their Claude connectors |
+| WhatsApp | **WhatsApp Web** in Chrome, as a message to the user's own "Message yourself" chat | The user signs in to WhatsApp Web by scanning the QR code |
+| Telegram | The **official Telegram Bot API**: a bot the user created with BotFather, sending to the user's own chat | The user creates the bot and connects it through a Telegram connector or plugin |
+| Slack | The **official Slack API**: a Slack connector, or a Slack app the user installed, posting to the user's own DM or a channel they chose | The user connects Slack or installs the app |
+
+- **Never use an unofficial WhatsApp API** or a third-party WhatsApp gateway on a personal account. Meta can ban the account. On WhatsApp, only WhatsApp Web, and only "Message yourself".
+- Bot tokens, webhook URLs and API keys are set up by the user and kept in the connector or plugin. Never ask the user to paste one into the chat, and never write one into `career-bank.md`.
+- If the chosen channel is not connected, say how to connect it, show the text in chat, and say it was not sent.
 
 This is separate from an email application to an employer. For those, Claude drafts, and the user approves the recipient and the text before anything is sent.
 
@@ -397,13 +431,14 @@ This is separate from an email application to an employer. For those, Claude dra
 
 | File | Where | Name |
 | --- | --- | --- |
-| Resume or CV, PDF | `generated-resume/` | `<YYYY-MM-DD> <Company> - <Role> - Resume.pdf` |
+| Resume, PDF | `generated-resume/` | `<YYYY-MM-DD> <Company> - <Role> - Resume.pdf` |
+| CV, PDF | `generated-resume/` | `<YYYY-MM-DD> <Company> - <Role> - CV.pdf` |
 | Cover letter, PDF | `generated-resume/` | `<YYYY-MM-DD> <Company> - <Role> - Cover Letter.pdf` |
-| Editable HTML of both | `applications/<company>-<role>/` | `resume.html`, `cover-letter.html` |
+| Editable HTML of all three | `applications/<company>-<role>/` | `resume.html`, `cv.html`, `cover-letter.html` |
 | Captured job description | `applications/<company>-<role>/` | `job-description.md` |
 | Review notes | `applications/<company>-<role>/` | `review.md` |
 
-- Every generated resume, CV and cover letter goes in `generated-resume/`. Nothing generated is written into `resume/`, which holds the user's originals.
+- Each job gets its own resume, CV and cover letter. All of them go in `generated-resume/`. Nothing generated is written into `resume/`, which holds the user's originals.
 - The date is the day the files were generated, in the user's local time.
 - Build the HTML first, in the look of the reference resume, then print it to a text-based PDF. Run the paste test on the PDF.
 - When a site rejects the file name, upload a copy with a short name and keep the original. See [references/channels.md](references/channels.md).
@@ -423,9 +458,9 @@ Check both after every submitted application and at every `start` and `status`. 
 
 The first applications are supervised: the user approves each one. That is how the user sees the framework work, and how the career bank fills up. After that, the user does not have to approve every time.
 
-When both become true, ask once: "You have applied successfully on LinkedIn, MauKerja and a company site, and I know enough about you. Do you want this to run on its own every day at 08:00, and submit without asking you each time?" Read the daily limit and the skip conditions to the user with the question.
+When both become true, ask once: "You have applied successfully on LinkedIn, MauKerja and a company site, and I know enough about you. Do you want this to run on its own every day at 08:00, and submit without asking you each time?" Read the skip conditions to the user with the question, and the number of jobs per run if they set one.
 
-- **Yes:** this is the standing approval. Record it in `Standing answers` with the date, set the automation level to (d), and create the task. From then on the daily run is fully autonomous inside the limit and the skip conditions, and the user hears about every run by email.
+- **Yes:** this is the standing approval. Record it in `Standing answers` with the date, set the automation level to (d), and create the task. From then on the daily run is fully autonomous inside the skip conditions, and the user hears about every run by email.
 - **Yes, but I still want to approve each one:** create the task and keep the current level. The run prepares and fills, and waits for the user.
 - **No:** do not create the task, and do not ask again unless the user brings it up.
 
@@ -443,8 +478,8 @@ What a run may do depends on the automation level. It submits on its own only at
 
 ### Create the scheduled task
 
-1. Read `Standing answers`: target roles, locations, salary rules, automation level, channels covered, daily limit, lowest fit score. Use the defaults for any of the last three that are open.
-2. After the user's yes, tell them what is being created: every day at 08:00, the channels, the daily limit, what the run does at their automation level, the skip conditions, and the assumptions in use. If a task for this project already exists, update it instead of creating a second one.
+1. Read `Standing answers`: target roles, locations, salary rules, automation level, channels covered, lowest fit score, and the number of jobs per run if the user set one.
+2. After the user's yes, tell them what is being created: every day at 08:00, the channels, the number of jobs per run if one is set, what the run does at their automation level, the skip conditions, and the assumptions in use. If a task for this project already exists, update it instead of creating a second one.
 3. Create one scheduled task that runs every day at 08:00, in the project folder, with this prompt:
 
    ```
@@ -459,13 +494,13 @@ What a run may do depends on the automation level. It submits on its own only at
 ### What a run does
 
 1. Pre-flight check.
-2. Find jobs, then take the best matches in order of fit score, up to the daily limit.
+2. Find jobs, then take the matching jobs in order of fit score. If the user set a number, stop at that number. If not, carry on through the matching jobs found in that run.
 3. For each job, run steps 01 to 07, one job at a time, at a human pace.
 4. Step 08 once, at the end: one email for the whole run. It lists each assumption used and the intake lines still open.
 
-### Daily limit
+### How many jobs a run applies to
 
-The default is 5 submitted applications a day. The user sets the number in the intake. A run stops at the limit, even when more jobs match. Skipped jobs do not count towards it.
+There is no daily limit in this skill. Numbers such as 3, 5 or 10 a day are examples only. The user may set a number, and may change or remove it at any time by saying so, for example "each day I want to apply to 10 jobs". With no number, a run applies to every matching job it finds that passes the skip conditions. With or without a number: a run never applies twice to the same job, works one job at a time at a human pace, and stops on a site that shows a limit, a CAPTCHA or a bot check. Skipped jobs do not count towards a number.
 
 ### Skip conditions
 
@@ -488,6 +523,6 @@ If two jobs in a row fail on the same site for a site reason, stop using that si
 
 ## After the run
 
-End with a short summary: the job or jobs, the fit score, what was sent and where, where the files are, the tracker rows, and the follow-up date. If anything in the career bank was corrected or added during the run, update the career bank, so it is not asked again.
+End with a short summary: the job or jobs, the fit score, the gaps logged and which gap now appears most often across the tracker, what was sent and where, where the files are, the tracker rows, and the follow-up date. If anything in the career bank was corrected or added during the run, update the career bank, so it is not asked again.
 
 To apply for another job, run the steps again from 01. One job at a time.

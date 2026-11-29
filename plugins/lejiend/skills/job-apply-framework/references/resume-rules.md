@@ -33,6 +33,19 @@ Length: one page for `fresh-grad`. Two pages at most for `pro`.
 - **Certifications:** name, issuer, year.
 - **Languages:** language and level.
 
+## Resume and CV
+
+Each job gets both. They are built from the same career bank and must agree with each other.
+
+| | Resume | CV |
+| --- | --- | --- |
+| Length | One page for `fresh-grad`, two at most for `pro` | As long as the facts need, usually two to four pages |
+| Content | The most relevant roles, projects and skills for this job | Everything in the career bank: every role, project, qualification, certification, training, award, publication and referee who agreed |
+| Order | The section order in the table above | The same order, with the extra sections after `Languages`: `Training`, `Awards`, `Publications`, `Referees` |
+| Bullets | Three to five for each role | As many as are true and useful, most relevant first |
+
+The CV is longer, not looser. The same structure rules, keyword rules and paste test apply, and it is still ordered for this job. Leave a section out when the career bank has nothing for it.
+
 ## Bullets
 
 Each bullet: **action + what the user did + measurable result.**

@@ -2,11 +2,11 @@
 
 All your experience in one place. Claude draws only from this file. Add everything, even what would not fit on one resume. Use real numbers.
 
-You do not have to type it. Attach a resume or CV (PDF or Word), a photo or screenshot, certificates, or paste your LinkedIn profile link, and Claude fills this file from them and asks about anything missing.
+You do not have to type it. Give your existing LinkedIn profile link, your diploma and degree certificates, any other certificates, and any PDF profile, resume or CV (a photo or screenshot works too), and Claude fills this file from them and asks about anything missing.
 
 Profile mode: `fresh-grad` or `pro`
 
-Output convention: every generated resume and cover letter is saved as PDF in `generated-resume/`, named `<YYYY-MM-DD> <Company> - <Role> - Resume.pdf` and `<YYYY-MM-DD> <Company> - <Role> - Cover Letter.pdf`. The editable HTML is kept in `applications/<company>-<role>/`.
+Output convention: every generated resume and cover letter is saved as PDF in `generated-resume/`, named `<YYYY-MM-DD> <Company> - <Role> - Resume.pdf`, `<YYYY-MM-DD> <Company> - <Role> - CV.pdf` and `<YYYY-MM-DD> <Company> - <Role> - Cover Letter.pdf`. Each job gets its own set. The editable HTML is kept in `applications/<company>-<role>/`.
 
 ## Contact
 
@@ -86,7 +86,7 @@ Asked once, at `start`. Claude reads this section before asking anything, and ne
 
 ### Documents
 
-- Sources given for the career bank: documents / images / LinkedIn link / answers in chat
+- Sources given for the career bank: LinkedIn profile / diploma or degree certificate / other certificates / PDF profile, resume or CV / images / answers in chat
 - LinkedIn profile link:
 - Where the original resumes, payslips and certificates are:
 - Permission to copy them into the project (`resume/`, `payslip/`, `certifications/`, `contracts/`): yes / no
@@ -130,7 +130,7 @@ Asked once, at `start`. Claude reads this section before asking anything, and ne
 ### Skills check
 
 - Skills on the resume with no project behind them, one line each: where it was used, or `studied only`
-- Skills I do not have: say "willing to learn", never list as a skill. Confirmed: yes / no
+- Skills I do not have: "not yet, but willing to learn", never listed as a skill. This is the default.
 
 ### Languages
 
@@ -171,7 +171,7 @@ Never saved here: IC or passport number, bank details, passwords.
 
 ### Notifications and tracker
 
-- Notify channel: email / WhatsApp "Message yourself" / Telegram / Discord
+- Notify channel: email through Gmail / WhatsApp Web "Message yourself" / Telegram (official Bot API) / Slack (official API)
 - Notification email (your own Gmail address):
 - Tracker sheet name: `Job Applications`
 
@@ -190,7 +190,7 @@ Claude asks whether to schedule the daily run, for 08:00 every day, once this se
 Standing approval for a scheduled run. Fill in only for level (d).
 
 - Channels covered:
-- Daily limit: 5
+- Number of jobs per run (optional, no limit if blank):
 - Lowest fit score to apply at: 60%
 - Time of day: 08:00
 - Skip conditions read and agreed: yes / no

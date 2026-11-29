@@ -15,6 +15,9 @@ What Claude does depends on the automation level saved in `Standing answers`:
 
 - **Human pace.** One application at a time. If a site shows a CAPTCHA, a bot check, a login wall, a one-time code or a rate limit, stop and hand over to the user. Do not try to get around it.
 - **Answers.** Every answer comes from the career bank or the standing answers. When a required answer is in neither, use the nearest assumption only where `SKILL.md` allows one, and record it in the tracker `Notes`. Otherwise skip the job or ask the user. Facts about the user and knockout questions are never assumed.
+- **Corrections.** When the user corrects a match or an answer, such as "ten years covers the seven they ask for", save it in the career bank so it is not asked again.
+- **Gaps: the default answer.** A gap always exists, so the answer for a skill the user does not have is set by default and is not asked each time: "Not yet, but willing to learn", with one related thing they have done. Never claim the skill, and never write as if it were easy.
+- **Length.** When an answer is too long for the field, shorten it to fit and keep the facts. Do not cut it off mid-sentence.
 - **Consent.** Tick only a consent that is required to apply and is about recruitment data, such as processing the application. Never tick marketing, newsletter, talent community, job alert or "follow company" boxes. Untick them when they come pre-ticked. If applying is impossible without a consent of another kind, skip the job and say why.
 - **Sensitive fields.** IC or passport number, bank details, religion, marital status and health details are left for the user. Date of birth, gender, full name as on IC and salary figures are entered only when saved in the standing answers with permission to use them.
 - **Before submit.** Stop before the final submit control. List every field and the value entered, and mark the fields left for the user.

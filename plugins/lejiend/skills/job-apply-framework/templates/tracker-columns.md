@@ -23,12 +23,12 @@ Date,Company,Role,Location,Channel,Job link,Fit score,Gaps,Status,Resume file,Co
 | Channel | `LinkedIn`, `MauKerja`, `Company site` or `Email` |
 | Job link | The link the user gave, or blank if they pasted text |
 | Fit score | Percentage from step 02 |
-| Gaps | Short list from step 02, or `none` |
+| Gaps | What the job asks for that the user does not have yet, from step 02. One skill or requirement each, in the job ad's words, separated by commas: `Power BI, dbt`. A partial is written `Python (partial)`. `none` when there is no gap |
 | Status | `Submitted`, `Not submitted` or `Skipped`, then later `Interview`, `Offer`, `Rejected` |
 | Resume file | Path or link to the tailored resume |
 | Cover letter file | Path or link to the cover letter |
 | Follow-up date | `YYYY-MM-DD`. One week after submitting, unless the ad gives a date |
-| Notes | The stated salary and the exact answers entered on the form. For `Not submitted` and `Skipped`, the reason |
+| Notes | The stated salary, the exact answers entered on the form and the path of the CV. For `Not submitted` and `Skipped`, the reason |
 
 Rules:
 
@@ -38,4 +38,5 @@ Rules:
 - `Date` and `Follow-up date` are `YYYY-MM-DD`. `Fit score` is a percentage. `Channel` is `LinkedIn`, `MauKerja`, `Company site` or `Email`.
 - `Status` is `Submitted` only after the site confirms it. Otherwise it is `Not submitted` or `Skipped`, with the reason in `Notes`.
 - `Notes` holds the stated salary and the exact answers entered on the form.
+- `Gaps` is filled in for every job. It tells the user what knowledge to prepare. Use the same name for the same skill in every row, so `status` can rank the gaps by how many jobs asked for them.
 - Never overwrite an existing row. Add a new one, or update only the `Status` and `Notes` of the row for the same job.
