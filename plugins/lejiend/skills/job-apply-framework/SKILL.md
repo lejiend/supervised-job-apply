@@ -410,7 +410,15 @@ Ask the user whether to schedule the daily run when both of these are true:
 
 Check both after every submitted application and at every `start` and `status`. Until both are true, say which channels still need a first successful application, and do not offer the schedule. `status` shows it as a short line, for example: `Daily run: LinkedIn done, MauKerja done, Company site not yet`.
 
-When both become true, ask once: "You have applied successfully on LinkedIn, MauKerja and a company site. Do you want this to run every day at 08:00?" Create the task only after a yes. After a no, do not ask again unless the user brings it up.
+The first applications are supervised: the user approves each one. That is how the user sees the framework work, and how the career bank fills up. After that, the user does not have to approve every time.
+
+When both become true, ask once: "You have applied successfully on LinkedIn, MauKerja and a company site, and I know enough about you. Do you want this to run on its own every day at 08:00, and submit without asking you each time?" Read the daily limit and the skip conditions to the user with the question.
+
+- **Yes:** this is the standing approval. Record it in `Standing answers` with the date, set the automation level to (d), and create the task. From then on the daily run is fully autonomous inside the limit and the skip conditions, and the user hears about every run by email.
+- **Yes, but I still want to approve each one:** create the task and keep the current level. The run prepares and fills, and waits for the user.
+- **No:** do not create the task, and do not ask again unless the user brings it up.
+
+The user can go back to approving each application at any time by saying so. Record the change and the date.
 
 If the user asks for the daily run earlier, say which channels are not yet proven. Schedule it only for the channels that have a successful application, and add the others as each one gets its first.
 

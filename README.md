@@ -102,7 +102,7 @@ The namespaced form does the same, and is the one to use if another plugin has a
 
 At `start`, the skill asks everything a job form is likely to ask, in small groups, and saves the answers in `career-bank.md` under "Standing answers". It does not ask again for anything saved there.
 
-Once 90% of it is answered, with the must-haves in (experience, target roles, salary range, right to work, notice period, contact), and once you have applied successfully on each channel (LinkedIn, MauKerja and a company site), the skill asks whether to run every day at 08:00. It is scheduled only after your yes. The balance is covered by the nearest assumption, such as entering your salary floor when an ad states no salary. Every assumption is listed in the tracker and in the email, for you to confirm or correct. Facts about you are never assumed.
+Once 90% of it is answered, with the must-haves in (experience, target roles, salary range, right to work, notice period, contact), and once you have applied successfully on each channel (LinkedIn, MauKerja and a company site), the skill asks whether to run on its own every day at 08:00. You approve the first few applications yourself. After your yes, the daily run is fully autonomous: it finds, tailors, applies and emails you, inside the daily limit and the skip conditions, and you can switch back at any time. The balance is covered by the nearest assumption, such as entering your salary floor when an ad states no salary. Every assumption is listed in the tracker and in the email, for you to confirm or correct. Facts about you are never assumed.
 
 The last question is how much to automate, which decides what the 08:00 run may do:
 
