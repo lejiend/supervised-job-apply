@@ -72,7 +72,7 @@ Claude works through the whole application, across every page.
 Notes for common cases:
 
 - **SmartRecruiters forms use shadow DOM.** The fields sit inside shadow roots, so a normal search of the page does not find them and a value set from outside may not stick. Click into each field and type, working from a screenshot, then read the field back to confirm the value was kept.
-- **Sites that reject long file names.** When an upload fails or the file does not appear, upload a copy with a short name, such as `Resume.pdf` or `<Name>-Resume.pdf`, with no spaces. Keep the original file under its full name in `generated-resume/`.
+- **Sites that reject long file names.** When an upload fails or the file does not appear, upload a copy with a short name, such as `Resume.pdf` or `<Name>-Resume.pdf`, with no spaces. Save that copy in the job's own subfolder under `job-applications/`, and keep the original under its full name in `generated-resume/`.
 - **Sites that reject a plus sign in the phone number.** When the field shows an error on `+60…`, enter the number without the plus, or pick the country code from the list and enter the rest. Read the field back to confirm.
 - **Sites that raise a browser alert after upload.** An alert blocks the page until it is dismissed. Tell the user what the alert says and ask them to dismiss it, then check that the upload was kept before going on. In a scheduled run, skip the job.
 

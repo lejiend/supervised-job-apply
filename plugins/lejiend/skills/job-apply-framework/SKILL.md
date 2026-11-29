@@ -78,7 +78,7 @@ Use these unless the standing answers say otherwise.
 | Career bank | `career-info-bank.md` in the current project folder |
 | Profile mode | Recorded at the top of the career bank: `fresh-grad` or `pro` |
 | Source documents | `existing-resume-and-cv/`, `payslip/`, `certifications/` in the project folder |
-| Working folder for one job | `job-applications/<company>-<role>/` holding the editable HTML resume and cover letter and the captured job description |
+| Folder for one job | `job-applications/<company>-<role>/`, for example `job-applications/sample-company-data-analyst/`. It holds the captured job description and the editable HTML resume, CV and cover letter |
 | Finished files | `generated-resume/`, as PDF. See [Outputs](#outputs) |
 | Tracker | A Google Sheet named `Job Applications`, columns in [templates/tracker-columns.md](templates/tracker-columns.md), through the Google Sheets connector |
 | Notify channel | Email, through the Gmail connector, to the saved `Notification email`. WhatsApp, Telegram and Slack are optional alternatives picked during intake. See [Notify channels](#notify-channels) |
@@ -96,11 +96,31 @@ Everything lives in the user's project folder, in this layout. Do not invent oth
 ├── certifications/           Diploma, degree and other certificates
 ├── existing-resume-and-cv/   The user's existing resume or CV (PDF or Word), if they gave one
 ├── generated-resume/         Every generated resume, CV and cover letter, as PDF
-├── job-applications/         One folder per job: job-description.md, resume.html, cv.html, cover-letter.html, review.md
+├── job-applications/         Every job applied to, one subfolder for each: <company>-<role>/
 └── payslip/                  Optional. Only if the user gave a payslip
 ```
 
 - `job-applications/`, `career-info-bank.md`, `certifications/` and `generated-resume/` are always created.
+- `job-applications/` holds every job the user applied to. It is the record of all applications, not a scratch area. Each job gets one subfolder, created at step 01 and kept for good:
+
+  ```
+  job-applications/
+  ├── example-co-bi-analyst/
+  ├── demo-bhd-data-engineer/
+  └── sample-company-data-analyst/
+      ├── job-description.md     The job ad as captured in step 01
+      ├── resume.html            Editable source of the tailored resume
+      ├── cv.html                Editable source of the tailored CV
+      ├── cover-letter.html      Editable source of the cover letter
+      └── review.md              Review notes, when written
+  ```
+
+  - **Real and example.** The folder names at the top level and the file names inside a job's subfolder are real and fixed: use them exactly. The subfolder names shown above (`example-co-bi-analyst`, `demo-bhd-data-engineer`, `sample-company-data-analyst`) are examples only. Never create them. Every real subfolder is named from the actual company and role of a job the user is applying to.
+  - Name the subfolder `<company>-<role>`: lower case, words joined by hyphens, no spaces or symbols. Use the short company name and the job title from the ad: `sample-company-data-analyst`.
+  - One subfolder for one job. Applying to a second role at the same company makes a second subfolder. Never reuse or overwrite another job's subfolder.
+  - Before creating one, check whether it already exists. If it does, the job was handled before: check the tracker and do not apply again.
+  - A job that was skipped or not submitted keeps its subfolder, so the user can come back to it.
+  - When a site needs a short file name for the upload, the short-named copy, such as `<Name>_Resume.pdf`, goes in this subfolder. The full-named PDF stays in `generated-resume/`.
 - A project made with an earlier version may have `applications/`, `career-bank.md` and `resume/`. Tell the user, and rename them to `job-applications/`, `career-info-bank.md` and `existing-resume-and-cv/` after a yes. Do not start a second, empty career bank next to the old one.
 - `existing-resume-and-cv/` holds only what the user already had. Create it when an existing resume or CV is provided. Nothing generated is ever written into it.
 - `payslip/` is created only when the user provides a payslip. A payslip is optional: the user can just say their current salary.

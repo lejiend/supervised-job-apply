@@ -180,10 +180,11 @@ your-project/
 ├── certifications/           Your diploma, degree and other certificates
 ├── existing-resume-and-cv/   Your existing resume or CV (PDF or Word), if you gave one
 ├── generated-resume/         Every generated resume, CV and cover letter, as PDF
-├── job-applications/         One folder per job: job description, editable HTML, review notes
+├── job-applications/         Every job you applied to, one subfolder for each
 └── payslip/                  Optional. Only if you gave a payslip
 ```
 
+- `job-applications/` holds every job you applied to. Each one gets its own subfolder, named `<company>-<role>` from the real company and role. `sample-company-data-analyst/` is only an example of the pattern. Inside are `job-description.md` (the job ad as captured), `resume.html`, `cv.html` and `cover-letter.html`.
 - `generated-resume/` holds what the skill makes. Each job gets its own files, named `<YYYY-MM-DD> <Company> - <Role> - Resume.pdf`, `… - CV.pdf` and `… - Cover Letter.pdf`.
 - `existing-resume-and-cv/` holds what you already had. Nothing generated is written into it.
 - `payslip/` and `existing-resume-and-cv/` appear only when you provide those files.
