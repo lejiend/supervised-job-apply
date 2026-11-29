@@ -8,6 +8,12 @@ An Agent Skill (SKILL.md format) by Lejiend that takes one job ad from capture t
 | --- | --- |
 | job-apply-framework | A setup check and a one-time intake, then for each job: fit score and gaps against your career bank, a tailored ATS-safe resume, CV and cover letter for each job, your review, assisted applying on LinkedIn, MauKerja, a company site or by email, your approval before anything is sent, a Google Sheet log and an email notification. |
 
+## ATS-safe by default
+
+Every resume and CV the skill generates is built to pass the automated ATS check that HR uses to shortlist candidates for interview. Each one is single column, uses standard headings, is a text-based PDF, carries the job ad's own skill and tool names where they are true for you, and is run through a paste test before you see it.
+
+This makes sure the system reads your documents correctly and finds the right terms. It improves your chance of being shortlisted. It cannot guarantee an interview, and it never adds a keyword you cannot back up.
+
 ## The framework
 
 ```mermaid

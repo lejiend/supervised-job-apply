@@ -333,6 +333,15 @@ Never close a gap by inventing experience. A gap is information: apply anyway, l
 
 Write a resume, a CV and a cover letter for this one job. Every job gets its own set of all three. Follow [references/resume-rules.md](references/resume-rules.md) in full. It holds the section order for each profile mode, the bullet formula, the ATS structure rules and the keyword rules.
 
+**Built to pass the ATS check.** Every generated resume and every generated CV must be ATS-safe. Most employers run applications through an Applicant Tracking System (ATS): it parses the file into fields, and HR filters and searches those fields to decide who is shortlisted for an interview. A file that parses badly, or that lacks the job ad's terms, can be missed. So for every job, before the files are shown to the user:
+
+1. Follow every structure rule in [references/resume-rules.md](references/resume-rules.md): single column, standard headings, text-based PDF, contact details in the body.
+2. Use the job ad's exact skill and tool names wherever they are true for the user.
+3. Run the paste test on the resume PDF and on the CV PDF. If either fails, fix the layout and export again. Never hand over a file that fails it.
+4. Say in the review that both files passed, or what was fixed.
+
+Tell the user plainly what this does and does not do: it makes sure the ATS reads the documents correctly and finds the right terms, which improves the chance of being shortlisted. It cannot guarantee an interview, and it never adds a keyword the user cannot back up.
+
 The resume and the CV are two documents from the same facts:
 
 | | Resume | CV |
