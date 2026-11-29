@@ -1,0 +1,11 @@
+{
+  "name": "supervised-job-apply",
+  "owner": { "name": "Lejiend" },
+  "plugins": [
+    {
+      "name": "lejiend",
+      "source": "./plugins/lejiend",
+      "description": "Supervised Job Apply Framework: tailor a resume and cover letter for every job, with the applicant reviewing and submitting"
+    }
+  ]
+}
