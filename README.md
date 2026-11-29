@@ -89,9 +89,9 @@ The namespaced form does the same, and is the one to use if another plugin has a
 
 | Argument | What it does |
 | --- | --- |
-| `start`, or nothing | Checks the setup, asks the one-time intake, then asks what to do next: apply to a job link or find jobs |
+| `start`, or nothing | Checks the setup, asks the one-time intake, then asks what to do next: apply to a job link, or auto search and apply for a role |
 | A job link or pasted job text | Goes straight to step 01 for that job |
-| `find` | Searches for jobs that match your target roles |
+| `autosearch-and-apply <role>` | Auto search and apply. Type the role you are interested in, and Claude searches and applies in Chrome, one job at a time. Add a number to set how many: `autosearch-and-apply data analyst 10`. If you forget the role, it asks for it |
 | `status` | Reads the tracker sheet and summarises applications and follow-ups due |
 
 ```
@@ -130,7 +130,7 @@ plugins/lejiend/skills/job-apply-framework/
 
 1. Run `/job-apply-framework start`. It checks Claude in Chrome, your job site sign-ins, Google Sheets and Gmail.
 2. Answer the one-time intake. To fill the career bank, attach a resume or CV, a photo or screenshot, certificates, or paste your LinkedIn profile link. No payslip? It just asks for your salary, and for the range you expect. It creates `career-bank.md` and copies your documents into the project if you allow it.
-3. Paste a job link or the job description.
+3. Paste a job link or the job description. Or run `/job-apply-framework autosearch-and-apply <role>`: type the role you are interested in and how many jobs to apply to.
 4. Read the fit score and gaps, then the tailored resume and cover letter, with what changed, the keywords and the experience behind them, the remaining gaps and any assumption.
 5. Approve or edit.
 6. Claude fills the form and lists every field. You press submit, or give the go-ahead, depending on the level you chose.

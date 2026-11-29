@@ -1,6 +1,6 @@
 ---
 name: job-apply-framework
-description: Supervised Job Apply Framework. Run it with `start`, or with no argument at all, to check the setup (Claude in Chrome, Gmail, Google Sheets), answer a one-time intake and choose what to do next. Give it a job link or pasted job text to take that job from capture to a logged application - fit score and gaps against the career bank, a tailored ATS-safe resume and cover letter, the user's review, assisted applying on LinkedIn, MauKerja, a company site or by email, a Google Sheet log and an email notification. `find` searches for matching jobs and `status` summarises the tracker. Use when the user types /job-apply-framework or /lejiend:job-apply-framework with or without an argument, says start, pastes a job link or job description, asks to apply for a job, find jobs, tailor a resume or cover letter, check their fit for a role, set up a career bank, set up a daily job run, or check their applications.
+description: Supervised Job Apply Framework. Run it with `start`, or with no argument at all, to check the setup (Claude in Chrome, Gmail, Google Sheets), answer a one-time intake and choose what to do next. Give it a job link or pasted job text to take that job from capture to a logged application - fit score and gaps against the career bank, a tailored ATS-safe resume and cover letter, the user's review, assisted applying on LinkedIn, MauKerja, a company site or by email, a Google Sheet log and an email notification. `autosearch-and-apply <role>` searches for jobs in that role and applies to them, and `status` summarises the tracker. Use when the user types /job-apply-framework or /lejiend:job-apply-framework with or without an argument, says start, pastes a job link or job description, asks to apply for a job, auto search and apply for a role, find jobs, tailor a resume or cover letter, check their fit for a role, set up a career bank, set up a daily job run, or check their applications.
 ---
 
 # Supervised Job Apply Framework
@@ -13,9 +13,9 @@ Claude prepares, the user reviews, and nothing is sent without the user's approv
 
 | Argument | What happens |
 | --- | --- |
-| `start`, or no argument | Run the [pre-flight check](#pre-flight-check), then the [one-time intake](#one-time-intake) for anything not yet saved. Then ask what to do next: **apply to a job link I paste** or **find jobs for me**. The [daily run](#daily-run) at 08:00 is offered later, once the user has applied successfully on each channel. |
+| `start`, or no argument | Run the [pre-flight check](#pre-flight-check), then the [one-time intake](#one-time-intake) for anything not yet saved. Then ask what to do next: **apply to a job link I paste**, or **auto search and apply**: the user types the role they are interested in, and how many jobs to apply to. The [daily run](#daily-run) at 08:00 is offered later, once the user has applied successfully on each channel. |
 | A URL or pasted job text | Run the pre-flight check, then go straight to step 01 for that job. If the intake has never been done, do it first. |
-| `find` | Run the pre-flight check, then [find jobs](#find-jobs) that match the target roles in the career bank. |
+| `autosearch-and-apply <role>`, with an optional number after the role | Auto search and apply. Run the pre-flight check, then [search and apply](#find-jobs) in Chrome. The user only has to give the role they are interested in, for example `autosearch-and-apply data analyst` or `autosearch-and-apply data analyst 10`. If the user forgot the role, ask for it before doing anything else. With a number, apply to up to that many jobs. `find` is a short alias. |
 | `status` | Read the tracker sheet and summarise: totals for each status, applications from the last seven days, and every follow-up that is due or overdue. Needs only the Google Sheets check. |
 
 The shortest prompt that works is `/job-apply-framework start`.
@@ -178,7 +178,7 @@ The user can give their experience in any of these ways, and can mix them. Ask w
 
 For (d), also ask and record: the channels it covers, the daily limit and the lowest fit score to apply at. The time of day is 08:00 unless the user gives another. Read the skip conditions in [Daily run](#daily-run) to the user and record that they agreed. That record, with its date, is the standing approval. The user can change or withdraw it at any time by saying so.
 
-After the intake, confirm what was saved in one short list and report the readiness figure. Then ask what to do next: apply to a job link or find jobs. Do not offer the daily run yet: see [When to ask](#when-to-ask).
+After the intake, confirm what was saved in one short list and report the readiness figure. Then ask what to do next: apply to a job link, or auto search and apply for a role. Do not offer the daily run yet: see [When to ask](#when-to-ask).
 
 ## Readiness and assumptions
 
@@ -235,13 +235,24 @@ When the user confirms or corrects one, save it as a standing answer and remove 
 
 ## Find jobs
 
-For `find`, and for the daily run.
+Auto search and apply. This is the second way to pick a job: the first is a pasted link. It is used by `autosearch-and-apply <role>` and by the daily run.
 
-1. Take the target roles, locations and work arrangement from the career bank.
+The user only has to give the role they are interested in. Everything else comes from the career bank: locations, work arrangement, salary range. **If the user forgot the role, ask for it:** "Which role are you interested in?" Ask that one question and wait. Do not search on a guessed role. When target roles are saved in the career bank, offer them as choices in the question. Only a scheduled daily run, where nobody is there to answer, uses the saved target roles without asking.
+
+1. Take the role from the user's words. If there is none, ask for it. Take the locations and work arrangement from the career bank. Save a new role under target roles.
 2. Search LinkedIn Jobs and MauKerja in Chrome, one search at a time, reading the results page the way a person would. Read the first page of results for each search. Search patterns are in [references/channels.md](references/channels.md).
 3. Drop jobs already in the tracker, jobs outside the saved locations, and jobs whose stated salary is below the floor (unless the user accepted lower pay for junior roles).
 4. Show a short list: role, company, location, stated salary, channel, link, and one line on why it matches.
-5. The user picks which to take forward. Each picked job runs the eight steps on its own, one after another.
+5. **No number given:** the user picks which to take forward.
+6. **A number given** (`autosearch-and-apply data analyst 10`, or "apply to 10"): Claude takes the best matches itself, in order of fit score, up to that number, without waiting for the user to pick. The number is the user's to set, and the skill sets no upper cap. If the first page has too few matches, read the next page, and try the next saved role or location.
+7. Each job runs the eight steps on its own, one after another.
+
+A number does not change the ground rules:
+
+- **Human pace.** One job at a time, at the speed a person would work. If a site slows the session down, shows a limit, a CAPTCHA or a bot check, stop on that site, keep what was done, and say how many were completed.
+- **Approval.** Each application is submitted under the user's go-ahead for it, or under the standing approval when one is recorded. A number is not a go-ahead to submit.
+- **Skips.** The skip conditions in [Daily run](#daily-run) apply. A skipped job does not count towards the number, and is logged with its reason.
+- **Fewer than asked.** If there are not enough matching jobs, stop and say so. Never lower the fit score or stretch the role to reach the number.
 
 ## The eight steps
 
@@ -437,7 +448,8 @@ What a run may do depends on the automation level. It submits on its own only at
 3. Create one scheduled task that runs every day at 08:00, in the project folder, with this prompt:
 
    ```
-   /job-apply-framework find
+   /job-apply-framework autosearch-and-apply
+   Use the target roles saved in career-bank.md.
    Scheduled run. Work at the automation level recorded in career-bank.md.
    Submit only under a standing approval recorded there.
    ```
