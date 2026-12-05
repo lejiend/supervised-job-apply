@@ -27,7 +27,7 @@ flowchart TD
 
     subgraph APPLY["05 Apply"]
         L["LinkedIn<br/>Easy Apply"]
-        M["MauKerja<br/>Full form"]
+        M["MauKerja<br/>Full form or apply panel"]
         C["Company site<br/>Every page"]
     end
 

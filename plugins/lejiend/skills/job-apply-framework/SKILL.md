@@ -399,7 +399,7 @@ Use the channel the job is posted on. Follow [references/channels.md](references
 | Channel | Level (a) | Levels (b), (c), (d) |
 | --- | --- | --- |
 | LinkedIn Easy Apply | Claude prepares every answer and both documents. The user clicks, types and uploads | Claude fills the Easy Apply form in Chrome |
-| MauKerja | Same | Claude fills the full form in Chrome |
+| MauKerja | Same | Claude fills the full form in Chrome, or the short apply panel when the job opens one |
 | Company site | Same | Claude works through every page, including the document upload |
 | Email | Claude drafts the email | Claude drafts the email. The user approves the recipient and the text before anything is sent, at every level |
 
@@ -535,8 +535,8 @@ What a run may do depends on the automation level. It submits on its own only at
 ### Create the scheduled task
 
 1. Read `Standing answers`: target roles, locations, salary rules, automation level, channels covered, lowest fit score, and the number of jobs per run if the user set one.
-2. After the user's yes, tell them what is being created: every day at 08:00, the channels, the number of jobs per run if one is set, what the run does at their automation level, the skip conditions, and the assumptions in use. If a task for this project already exists, update it instead of creating a second one.
-3. Create one scheduled task that runs every day at 08:00, in the project folder, with this prompt:
+2. After the user's yes, tell them what is being created: every day at 08:00, the channels, the number of jobs per run if one is set, what the run does at their automation level, the skip conditions, and the assumptions in use. If a task for this project already exists, update it instead of creating a second one. If an older job application task exists from another project, tell the user what it does and ask before removing it: deleting a task also archives the sessions of its past runs, and pausing it keeps them.
+3. Create one scheduled task that runs every day at 08:00, or at the time the user gave, in the project folder, with this prompt:
 
    ```
    /job-apply-framework autosearch-and-apply
@@ -544,6 +544,8 @@ What a run may do depends on the automation level. It submits on its own only at
    Scheduled run. Work at the automation level recorded in career-info-bank.md.
    Submit only under a standing approval recorded there.
    ```
+
+   A run starts with no memory of this conversation. Add to the prompt the full path of the project folder, the tracker sheet, and the ground rules the run must keep. Record the task's name and its time of day in `Standing answers`.
 
 4. The task needs the same setup as a normal run: Chrome open with the extension connected, the job sites signed in, Google Sheets and Gmail connected. If the pre-flight check fails, the run submits nothing and sends the notification saying why.
 

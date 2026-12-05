@@ -22,6 +22,7 @@ What Claude does depends on the automation level saved in `Standing answers`:
 - **Sensitive fields.** IC or passport number, bank details, religion, marital status and health details are left for the user. Date of birth, gender, full name as on IC and salary figures are entered only when saved in the standing answers with permission to use them.
 - **Read back by label.** After filling a page, read every field back by its label and compare it with the intended value. An element reference can shift while a page is being filled, so a value can land in the field next to the one meant. A wrong value is found only by reading the page again, not by trusting the fill result.
 - **Open forms do not last.** A browser tab, and a half-filled form in it, can be gone by the time the user answers a question. When that happens, open the job again, upload the resume again and fill every field again. Never assume an earlier fill is still there: read the page.
+- **The user may be filling the same form.** The user can click and type in the tab while Claude works, and a page can move on or change between two of Claude's steps. Read the page again before each action. Never change a value the user entered without saying so: when it differs from the standing answers, such as a right-to-work answer or a language level, name the difference in the field list so the user decides before anything is sent. When the user presses submit themself, read the confirmation and carry on with the log.
 - **Closest option.** When a list has no exact match, such as a field of study, pick the closest option and tell the user which one was picked and why.
 - **Before submit.** Stop before the final submit control. List every field and the value entered, and mark the fields left for the user.
 - **After submit.** Read the page. Record `Submitted` only when the site confirms it.
@@ -35,12 +36,16 @@ At level (a), Claude prepares and the user clicks. At levels (b), (c) and (d), C
 
 1. Confirm the user is signed in and the right job is open. Use Easy Apply only when the button says so. When it says "Apply" and leaves LinkedIn, the job is on a company site: follow that section.
 2. Work through the pages one at a time: contact, resume, questions, review.
-3. **Resume upload.** The file input does not exist on the page until "Upload resume" is clicked. Click it first, then give the file to the input that appears.
+3. **Resume upload.** The file input does not exist on the page until "Upload resume" is clicked. Click it first, then give the file to the input that appears. When the upload tool cannot reach that input, attach the file to a temporary file input added to the page, copy the file from it to the form's own input, and remove the temporary input. Check that the page says the resume was uploaded and that this job's file is the selected one. Some forms have a cover letter upload on the same page: it works the same way.
 4. **Uploads are not kept.** A resume uploaded in an application that was not finished is gone the next time. Upload the tailored resume again on every application, and check that the selected file is the one for this job, not an older one LinkedIn offers.
 5. **Pre-filled answers.** LinkedIn fills answers from old applications. Check every pre-filled answer against the standing answers and correct the ones that differ: years of experience, expected salary, notice period, work authorisation, phone and email.
-6. Leave "Follow company" unticked. It is on the review page and is ticked by default.
-7. Stop on the review page, before "Submit application". The review page says the employer also receives a copy of the user's LinkedIn profile: tell the user, because the profile may say something different from the tailored resume.
-8. Most Easy Apply forms have no cover letter field. Say so in the field list, and keep the cover letter for a message to the recruiter if the user wants to send one.
+6. **Pages filled from the profile.** The location, work experience and education pages come from the user's LinkedIn profile. Correct the location when it differs from the saved city. Leave the work experience and education entries as they are: they are the user's own profile, and their wording may differ from the tailored resume. Say so in the field list.
+7. **The employer's own questions.** A form run by the employer's hiring system adds pages of its own: languages and levels, right to work, salary, and declarations such as non-compete agreements, financial interests and relationships with the company. Answer from the standing answers. A declaration that is not saved is a fact about the user: ask, or leave it for the user. Consent boxes follow the consent rule: the required privacy notice needs the user's OK, and boxes for career communities, SMS or WhatsApp messages stay unticked.
+8. **Finding the form.** The Easy Apply window may not be marked as a dialog in the page. Find it by its heading, "Apply to <company>", and read each page by its text and a screenshot.
+9. Leave "Follow company" unticked. It is on the review page and is ticked by default. "Edit" on the review page goes back to that page of the form: go forward to the review page again afterwards, and check the box again, because it can come back ticked.
+10. Stop on the review page, before "Submit application". The review page says the employer also receives a copy of the user's LinkedIn profile: tell the user, because the profile may say something different from the tailored resume.
+11. Most Easy Apply forms have no cover letter field. Say so in the field list, and keep the cover letter for a message to the recruiter if the user wants to send one.
+12. After sending, LinkedIn shows "Your application was sent to <company>" with a Premium offer under it. Close the window without taking the offer. The job page then shows "Application submitted".
 
 ## MauKerja
 
@@ -58,15 +63,28 @@ Drop `/en` for the Malay pages. To combine a keyword with a location or a salary
 
 Applying:
 
-1. Confirm the user is signed in and the right job is open.
-2. **"Mohon" opens a full form**, not a one-click apply. Expect personal details, work history, education and questions. Go through every section.
-3. **Uploading a resume re-reads the profile.** After the upload, the site parses the file and may overwrite fields that were already filled. Upload the resume first, then check every field against the career bank and correct the ones the parser got wrong.
-4. **The date picker ignores typed text.** Pick the date by clicking the year, the month and the day in the picker. After picking, read the field to confirm the date it shows.
-5. Leave sensitive fields for the user. Skip or ask when an answer is not known.
-6. **The form saves to the profile.** The resume uploaded here becomes the selected resume on the user's MauKerja profile, and the name, nationality and other details entered are kept there for later applications. Tell the user before sending.
-7. The banner that counts missing fields, "(Maklumat N kosong)", must be gone before the form can be sent. Use it as the check that nothing required is left.
-8. Stop before the submit control, "Hantar Permohonan". List every field and the value entered.
-9. After sending, the thank-you page offers email alerts for similar jobs. Leave the switch off.
+1. Confirm the user is signed in and the right job is open. The job's own link is on its result card, in the form `/en/job/<id>-<title>`: record that link in the tracker, not the search page.
+2. **Two ways to apply.** "Mohon" or "Apply Job" opens either the full form or a short apply panel, depending on the job. Read what opened before doing anything. The first click on "Apply Job" may only scroll the job panel: click the button again in the bar that stays at the top. The full form is covered below, and the short panel in "The short apply panel".
+3. **The full form** is not a one-click apply. Expect personal details, work history, education and questions. Go through every section.
+4. **Uploading a resume re-reads the profile.** After the upload, the site parses the file and may overwrite fields that were already filled. Upload the resume first, then check every field against the career bank and correct the ones the parser got wrong.
+5. **The date picker ignores typed text.** Pick the date by clicking the year, the month and the day in the picker. After picking, read the field to confirm the date it shows.
+6. Leave sensitive fields for the user. Skip or ask when an answer is not known.
+7. **The form saves to the profile.** The resume uploaded here becomes the selected resume on the user's MauKerja profile, and the name, nationality and other details entered are kept there for later applications. Tell the user before sending.
+8. The banner that counts missing fields, "(Maklumat N kosong)", must be gone before the form can be sent. Use it as the check that nothing required is left.
+9. Stop before the submit control, "Hantar Permohonan". List every field and the value entered.
+10. After sending, the thank-you page offers email alerts for similar jobs. Leave the switch off.
+
+The short apply panel:
+
+1. The panel sends two things straight to the employer: the default resume on the user's MauKerja profile and a message of up to 500 characters. It has no resume upload, no cover letter upload and no salary field. Say so in the field list.
+2. **The attached resume is the profile's default**, which is usually the one from an earlier job. Before applying, open the profile, choose "Add More Resume", then "Add Resume", and give this job's tailored resume to the file input that appears. The new file becomes the default. Open the list of resumes to confirm it is the selected one, and save.
+3. After the upload the site offers to update the profile from the resume, "Make Your Profile Stand Out". Choose "Later": it would change the user's profile with fields the site read from the file.
+4. The profile keeps a short list of resumes, and the oldest can drop off when a new one is added. Tell the user that the default resume changed and which file left the list.
+5. Open the panel again and check that "Attached" shows this job's resume.
+6. **The message.** The site drafts one, and the draft can be wrong, such as saying the user has already applied. Replace it with a short version of the cover letter, facts from the career bank only. Keep it under 500 characters: the box cuts longer text off mid-word. Read it back and check the last words.
+7. Leave "Follow this company" unticked.
+8. Stop before "Submit Now". List the resume, the full message and the unticked box.
+9. After sending, the panel shows "Your application and resume were sent to <company>". Do not use "Continue chat" or "See other jobs" unless the user asks.
 
 ## Company site
 
