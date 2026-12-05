@@ -312,6 +312,9 @@ The user pastes a link or the text.
 
 Extract and show a short summary: job title, company, location and work arrangement, employment type, salary if stated, closing date if stated, required qualifications, preferred qualifications, responsibilities, knockout conditions (work authorisation, minimum years, minimum degree, licences, language), the application channel, and the exact skill and tool names the ad uses.
 
+- **Read the whole ad.** Career sites split an ad across tabs or collapsed sections, such as "The role at a glance" and "Skills you need". Open each one before scoring: a requirements list that was never opened cannot be matched. If part of the ad could not be read, say so in the summary and in step 02.
+- **Who is hiring.** An ad posted by a staffing or recruitment firm may not name the employer. Say so in the summary, and use the firm's name as the company.
+
 Save the captured text to the job's working folder. Job ads are taken down, and the user will need it for interviews.
 
 ### 02 Match
@@ -361,6 +364,7 @@ In short:
 - Each bullet: action, what the user did, measurable result. Use only numbers from the career bank.
 - Reuse the look of the reference resume from the intake. Single column, standard headings, no tables, text boxes, icons, skill bars or images. Contact details in the body, not in the document header or footer.
 - Cover letter: under one page, addressed to the company and role, three or four short paragraphs. Why this role, the two or three strongest matching results, and a clear close. No claims that are not in the resume.
+- Greeting: when the ad names a person, write "Dear <full name>,". When it does not, write "Dear <Company> Hiring Team,". Never add Mr, Ms or any other title worked out from a name.
 
 Save all three as described in [Outputs](#outputs).
 
@@ -472,6 +476,7 @@ Each channel is used in one way only. Do not swap the method.
 | Discord | The **official Discord API**: a webhook or a bot the user set up, posting to a channel in the user's own server | The user creates the webhook or bot in Discord and connects it |
 
 - **Never use an unofficial WhatsApp API** or a third-party WhatsApp gateway on a personal account. Meta can ban the account. On WhatsApp, only WhatsApp Web, and only "Message yourself".
+- **Sending on WhatsApp Web.** Search the chat list for `(You)` and open the chat whose header says "Message yourself". Read the header before typing and again before sending. Never open another chat. Use Shift+Enter for a new line, because Enter sends the message. Do not start a line with `1.`: WhatsApp turns it into a numbered list and numbers the lines that follow.
 - Bot tokens, webhook URLs and API keys are set up by the user and kept in the connector or plugin. Never ask the user to paste one into the chat, and never write one into `career-info-bank.md`.
 - If the chosen channel is not connected, say how to connect it, show the text in chat, and say it was not sent.
 
@@ -491,6 +496,7 @@ This is separate from an email application to an employer. For those, Claude dra
 - Each job gets its own resume, CV and cover letter. All of them go in `generated-resume/`. Nothing generated is written into `existing-resume-and-cv/`, which holds the user's originals.
 - The date is the day the files were generated, in the user's local time.
 - Build the HTML first, in the look of the reference resume, then print it to a text-based PDF. Run the paste test on the PDF.
+- One way to print: Chrome in headless mode with `--print-to-pdf` and `--no-pdf-header-footer`, so no date, title or page address is printed on the page. Use fonts that are installed on the computer: a font that is missing is replaced without warning, and the replacement can be wider and push the resume onto another page. Count the pages of every PDF after printing.
 - When a site rejects the file name, upload a copy with a short name and keep the original. See [references/channels.md](references/channels.md).
 
 ## Daily run
